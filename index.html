@@ -1,0 +1,1832 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#64b6bf">
+    <title>Pincelada Janota — Gestão de pagamentos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            color-scheme: light;
+            --ink: #29345f;
+            --muted: #65708a;
+            --blue: #64b6bf;
+            --red: #d81f27;
+            --pink: #f5b1d0;
+            --cream: #f2e0d5;
+            --yellow: #ffd875;
+            --lavender: #d9d2f3;
+            --mint: #c5ebd6;
+            --line: var(--cream);
+            --paper: #fffdfb;
+            --canvas: #f2f8f9;
+            --shadow: 0 16px 45px rgba(100, 182, 191, .12);
+        }
+
+        * { box-sizing: border-box; }
+        [hidden] { display: none !important; }
+
+        body {
+            min-width: 320px;
+            min-height: 100vh;
+            margin: 0;
+            background: var(--canvas);
+            color: var(--ink);
+            font-family: "Nunito", ui-sans-serif, system-ui, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, .brand { font-family: "Baloo 2", "Nunito", sans-serif; }
+        button, input { font: inherit; }
+        button { cursor: pointer; }
+
+        .page {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(420px, 0.88fr);
+            min-height: 100vh;
+            padding: 18px;
+            gap: 18px;
+        }
+
+        .page.admin-mode { display: block; padding: 0; }
+        .page.admin-mode .story, .page.admin-mode .auth-side { display: none; }
+
+        .story {
+            position: relative;
+            display: flex;
+            min-height: calc(100vh - 36px);
+            flex-direction: column;
+            overflow: hidden;
+            padding: 36px 5.2vw 30px;
+            border: 1px solid rgba(100,182,191,.15);
+            border-radius: 26px;
+            background:
+                radial-gradient(circle at 16% 12%, rgba(245,177,208,.18), transparent 25%),
+                linear-gradient(135deg, #eaf9fc, #fffdfb 68%, #fff8f4);
+            box-shadow: var(--shadow);
+            color: var(--ink);
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 11px;
+            width: fit-content;
+            color: var(--red);
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: -.3px;
+            text-decoration: none;
+        }
+
+        .brand-mark {
+            display: grid;
+            width: 40px;
+            height: 40px;
+            place-items: center;
+            border: 2px solid rgba(255,255,255,.85);
+            border-radius: 15px;
+            background: linear-gradient(140deg, var(--blue), var(--pink));
+            box-shadow: 0 5px 14px rgba(100,182,191,.2);
+            color: #fff;
+            font-family: "Baloo 2", sans-serif;
+            font-size: 16px;
+            font-weight: 800;
+        }
+
+        .brand-name { display: grid; line-height: 1.05; }
+        .brand-name small { margin-top: 4px; color: var(--muted); font-family: "Nunito", sans-serif; font-size: 9px; font-weight: 700; letter-spacing: .05px; }
+
+        .story-content {
+            position: relative;
+            z-index: 1;
+            width: min(100%, 560px);
+            margin: auto 0;
+            padding: 72px 0 56px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin: 0 0 24px;
+            color: #398f98;
+            font-size: 12px;
+            font-weight: 650;
+            letter-spacing: 1.15px;
+            text-transform: uppercase;
+        }
+
+        .eyebrow::before {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--red);
+            content: "";
+        }
+
+        h1 {
+            max-width: 570px;
+            margin: 0;
+            font-size: clamp(42px, 5.25vw, 72px);
+            font-weight: 570;
+            letter-spacing: -4px;
+            line-height: 1.03;
+        }
+
+        .story h1 { font-size: clamp(38px, 4.2vw, 58px); letter-spacing: -2.7px; }
+        h1 span { color: var(--red); }
+
+        .story-copy {
+            max-width: 405px;
+            margin: 23px 0 0;
+            color: #53617c;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .story-art {
+            position: relative;
+            display: flex;
+            width: min(100%, 390px);
+            min-height: 120px;
+            align-items: center;
+            gap: 16px;
+            margin-top: 34px;
+            padding: 20px 24px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,.8);
+            border-radius: 26px;
+            background: linear-gradient(115deg, var(--blue), #8bcbd0 34%, var(--pink) 72%, var(--yellow));
+            box-shadow: 0 16px 34px rgba(100,182,191,.2);
+        }
+
+        .story-art::after {
+            position: absolute;
+            right: -24px;
+            bottom: -48px;
+            width: 142px;
+            height: 142px;
+            border: 22px solid rgba(255,255,255,.25);
+            border-radius: 50%;
+            content: "";
+        }
+
+        .story-art-mark {
+            z-index: 1;
+            display: grid;
+            width: 68px;
+            height: 68px;
+            flex: 0 0 auto;
+            place-items: center;
+            transform: rotate(-7deg);
+            border: 4px solid rgba(255,255,255,.8);
+            border-radius: 24px;
+            background: var(--paper);
+            color: var(--red);
+            font-family: "Baloo 2", sans-serif;
+            font-size: 25px;
+            font-weight: 800;
+        }
+
+        .story-art-copy { z-index: 1; color: #fff; font-family: "Baloo 2", sans-serif; font-size: 18px; font-weight: 800; line-height: 1.15; text-shadow: 0 1px 5px rgba(41,52,95,.15); }
+        .story-art-copy small { display: block; margin-top: 6px; font-family: "Nunito", sans-serif; font-size: 11px; font-weight: 700; }
+
+        .story-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .story-footer a { color: inherit; text-decoration: none; }
+        .story-footer a:hover { color: var(--red); }
+
+        .auth-side {
+            display: grid;
+            min-height: calc(100vh - 36px);
+            place-items: center;
+            padding: 42px 32px;
+        }
+
+        .auth-box { width: min(100%, 410px); padding: 34px; border: 1px solid rgba(100,182,191,.16); border-radius: 26px; background: var(--paper); box-shadow: var(--shadow); }
+        .mobile-brand { display: none; }
+
+        .auth-heading { margin: 0 0 9px; color: var(--red); font-size: 31px; font-weight: 700; letter-spacing: -1.4px; }
+        .auth-subtitle { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
+
+        .tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4px;
+            margin: 30px 0 25px;
+            padding: 4px;
+            border-radius: 999px;
+            background: #eaf3f4;
+        }
+
+        .tab {
+            min-height: 40px;
+            border: 0;
+            border-radius: 999px;
+            background: transparent;
+            color: #65708a;
+            font-size: 13px;
+            font-weight: 590;
+        }
+
+        .tab[aria-selected="true"] {
+            background: var(--paper);
+            color: var(--red);
+            box-shadow: 0 2px 8px rgba(41,52,95,.08);
+        }
+
+        .fields { display: grid; gap: 17px; }
+        .field { display: grid; gap: 8px; }
+        .field label { font-size: 12px; font-weight: 620; }
+        .field-label { font-size: 12px; font-weight: 620; }
+
+        .field input {
+            width: 100%;
+            height: 47px;
+            padding: 0 13px;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            outline: 0;
+            background: var(--paper);
+            color: var(--ink);
+            font-size: 13px;
+            transition: border-color .15s, box-shadow .15s;
+        }
+
+        .field input::placeholder { color: #9aa2b3; }
+        .field input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(100,182,191,.16); }
+
+        .photo-picker {
+            position: relative;
+            display: flex;
+            min-height: 65px;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 12px;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            background: var(--paper);
+            cursor: pointer;
+        }
+
+        .photo-picker:focus-within { outline: 3px solid rgba(100,182,191,.18); border-color: var(--blue); }
+        .photo-picker input[type="file"] { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; opacity: 0; }
+
+        .photo-avatar {
+            display: grid;
+            width: 45px;
+            height: 45px;
+            flex: 0 0 auto;
+            place-items: center;
+            overflow: hidden;
+            border-radius: 50%;
+            background: #eaf3f4;
+            color: #398f98;
+        }
+
+        .photo-avatar svg, .photo-avatar img { width: 100%; height: 100%; }
+        .photo-avatar img { object-fit: cover; }
+        .photo-avatar svg { width: 22px; height: 22px; }
+        .photo-picker-copy { display: grid; gap: 3px; }
+        .photo-picker-copy strong { color: #398f98; font-size: 12px; font-weight: 700; }
+        .photo-picker-copy small { color: var(--muted); font-size: 10px; }
+
+        .form-options {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            margin-top: -1px;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .text-link { padding: 0; border: 0; background: transparent; color: #398f98; font-weight: 700; text-decoration: none; }
+        .text-link:hover { text-decoration: underline; }
+
+        .admin-option {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 16px;
+            padding: 12px 13px;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            background: #fffaf7;
+        }
+
+        .admin-option label { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 620; cursor: pointer; }
+        .admin-option input { accent-color: var(--blue); }
+        .admin-option span { color: var(--muted); font-size: 10px; }
+
+        .submit {
+            width: 100%;
+            min-height: 48px;
+            margin-top: 22px;
+            border: 0;
+            border-radius: 999px;
+            background: var(--blue);
+            color: #fff;
+            font-size: 13px;
+            font-weight: 650;
+            box-shadow: 0 7px 18px rgba(100,182,191,.2);
+            transition: background .15s, transform .15s;
+        }
+
+        .submit:hover { transform: translateY(-1px); background: #2b8a92; }
+        .submit:focus-visible, .tab:focus-visible, a:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+
+        .secure-note {
+            display: flex;
+            justify-content: center;
+            gap: 7px;
+            margin: 20px 0 0;
+            color: #8a928c;
+            font-size: 11px;
+        }
+
+        .secure-note svg { flex: 0 0 auto; }
+        .admin-access-note { margin: 10px 0 0; color: var(--muted); font-size: 10px; line-height: 1.5; text-align: center; }
+        .backend-setup-note { margin: 14px 0 0; padding: 11px 13px; border: 1px solid rgba(216,31,39,.2); border-radius: 13px; background: #fff0f2; color: #a8202b; font-size: 11px; line-height: 1.5; }
+
+        .notice {
+            display: none;
+            margin: 15px 0 0;
+            padding: 11px 13px;
+            border: 1px solid rgba(100,182,191,.25);
+            border-radius: 13px;
+            background: #eff9fa;
+            color: #2b737a;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .notice.visible { display: block; }
+        .notice.error { border-color: rgba(216,31,39,.2); background: #fff0f2; color: #a8202b; }
+
+        .dashboard { min-height: 100vh; background: linear-gradient(135deg, #f3fbfc, #fffaf7); }
+        .dashboard-header {
+            display: flex;
+            min-height: 76px;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px max(24px, calc((100vw - 1120px) / 2));
+            border-bottom: 1px solid var(--line);
+            background: rgba(255,253,251,.92);
+        }
+
+        .dashboard-brand { color: var(--red); }
+        .dashboard-user { display: flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 620; }
+        .dashboard-user small { display: block; margin-top: 3px; color: var(--muted); font-size: 10px; font-weight: 450; }
+        .admin-avatar { display: grid; width: 35px; height: 35px; place-items: center; overflow: hidden; border-radius: 50%; background: #eaf3f4; color: #2b8a92; font-size: 13px; }
+        .admin-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .notification-toggle { position: relative; display: grid; width: 44px; height: 44px; place-items: center; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); color: #398f98; }
+        .notification-toggle svg { width: 21px; height: 21px; }
+        .notification-badge { position: absolute; top: -4px; right: -3px; min-width: 17px; height: 17px; padding: 0 4px; border: 2px solid var(--paper); border-radius: 999px; background: var(--red); color: #fff; font-size: 9px; font-weight: 800; line-height: 13px; }
+
+        .dashboard-actions { position: relative; display: flex; align-items: center; gap: 14px; }
+        .menu-wrap { position: relative; }
+
+        .menu-toggle {
+            display: grid;
+            width: 44px;
+            height: 44px;
+            place-items: center;
+            border: 0;
+            border-radius: 16px;
+            background: var(--blue);
+            color: #fff;
+            box-shadow: 0 6px 16px rgba(100,182,191,.2);
+        }
+
+        .menu-toggle:hover { background: #2b8a92; }
+        .menu-toggle svg { width: 22px; height: 22px; }
+
+        .admin-menu {
+            position: absolute;
+            z-index: 5;
+            top: calc(100% + 10px);
+            right: 0;
+            display: grid;
+            width: min(280px, calc(100vw - 32px));
+            gap: 5px;
+            padding: 8px;
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            background: var(--paper);
+            box-shadow: 0 16px 38px rgba(41,52,95,.16);
+        }
+
+        .admin-menu button {
+            width: 100%;
+            padding: 12px;
+            border: 0;
+            border-radius: 12px;
+            background: transparent;
+            color: var(--ink);
+            font-size: 12px;
+            font-weight: 700;
+            text-align: left;
+        }
+
+        .admin-menu button:hover { background: #eaf9fc; color: #2b8a92; }
+        .notifications-panel { position: absolute; z-index: 6; top: calc(100% + 10px); right: 56px; width: min(360px, calc(100vw - 32px)); max-height: min(70vh, 480px); padding: 16px; overflow-y: auto; border: 1px solid var(--line); border-radius: 20px; background: var(--paper); box-shadow: 0 16px 38px rgba(41,52,95,.16); }
+        .notifications-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+        .notifications-heading h2 { margin: 0; color: var(--red); font-family: "Baloo 2", sans-serif; font-size: 20px; }
+        .notifications-heading button { padding: 7px 10px; border: 0; border-radius: 999px; background: #eaf9fc; color: #2b8a92; font-size: 10px; font-weight: 800; }
+        #notification-list { display: grid; gap: 7px; margin: 0; padding: 0; list-style: none; }
+        .notification-item { padding: 11px 12px; border-radius: 13px; background: #f3fbfc; color: var(--ink); font-size: 11px; line-height: 1.5; }
+        .notification-item.unread { border-left: 3px solid var(--red); background: #fff5f7; }
+        .notification-message { width: 100%; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; }
+        .notification-item time { display: block; margin-top: 5px; color: var(--muted); font-size: 9px; }
+        .notifications-empty { margin: 10px 0 2px; color: var(--muted); font-size: 11px; }
+        .dashboard-main { width: min(100% - 48px, 1120px); margin: 0 auto; padding: 48px 0 64px; }
+        .dashboard-kicker { margin: 0 0 9px; color: #398f98; font-size: 11px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
+        .dashboard-title-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; }
+        .dashboard h1 { margin: 0; color: var(--red); font-size: clamp(30px, 4vw, 42px); font-weight: 700; letter-spacing: -1.7px; line-height: 1.15; }
+        .dashboard-description { margin: 9px 0 0; color: var(--muted); font-size: 13px; }
+        .period-picker { display: grid; min-width: 190px; gap: 6px; color: var(--muted); font-size: 10px; font-weight: 800; }
+        .period-picker input { width: 100%; min-height: 43px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; outline: 0; background: var(--paper); color: var(--ink); font-size: 12px; font-weight: 700; }
+        .period-picker input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(100,182,191,.16); }
+        .period-label { color: #398f98; font-size: 11px; font-weight: 800; text-align: right; text-transform: capitalize; }
+
+        .summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 29px 0; }
+        .summary-card { padding: 19px 20px; border: 1px solid var(--line); border-radius: 20px; background: var(--paper); box-shadow: 0 8px 24px rgba(100,182,191,.07); }
+        .summary-card span { color: var(--muted); font-size: 11px; }
+        .summary-card strong { display: block; margin-top: 12px; font-size: 23px; font-weight: 650; letter-spacing: -.7px; }
+        .summary-card:nth-child(1) { background: linear-gradient(140deg, #fff, #eaf9fc); }
+        .summary-card:nth-child(2) { background: linear-gradient(140deg, #fff, #fff0f5); }
+        .summary-card.pending strong { color: var(--red); }
+        .summary-card:nth-child(3) { background: linear-gradient(140deg, #fff, #fff8e9); }
+
+        .employee-panel { overflow: hidden; border: 1px solid var(--line); border-radius: 20px; background: var(--paper); box-shadow: 0 10px 28px rgba(100,182,191,.08); }
+        .employee-panel-header { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 19px 20px; }
+        .employee-panel-header h2 { margin: 0; color: var(--red); font-size: 15px; font-weight: 700; letter-spacing: -.2px; }
+        .employee-panel-header p { margin: 5px 0 0; color: var(--muted); font-size: 11px; }
+        .directory-controls { display: flex; align-items: center; justify-content: flex-end; gap: 10px; }
+        .search-field { position: relative; width: min(100%, 240px); }
+        .search-field svg { position: absolute; top: 50%; left: 12px; width: 15px; height: 15px; transform: translateY(-50%); color: #88928b; pointer-events: none; }
+        .search-field input { width: 100%; height: 39px; padding: 0 12px 0 35px; border: 1px solid var(--line); border-radius: 999px; outline: none; background: #fff; font-size: 11px; }
+        .search-field input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(100,182,191,.16); }
+        .status-filters { display: flex; gap: 6px; }
+        .status-filter { min-height: 39px; padding: 0 13px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); font-size: 11px; font-weight: 800; white-space: nowrap; }
+        .status-filter[aria-pressed="true"] { border-color: var(--blue); background: var(--blue); color: #fff; }
+        .status-filter[data-filter="unpaid"][aria-pressed="true"] { border-color: var(--red); background: var(--red); }
+        .mark-paid-button { min-height: 34px; padding: 0 12px; border: 1px solid var(--blue); border-radius: 999px; background: #eaf9fc; color: #2b737a; font-size: 10px; font-weight: 800; white-space: nowrap; }
+        .mark-paid-button:hover { background: var(--blue); color: #fff; }
+        button:disabled { cursor: wait; opacity: .65; }
+
+        .table-scroll { overflow-x: auto; }
+        .employee-table { width: 100%; border-collapse: collapse; text-align: left; }
+        .employee-table th { padding: 12px 20px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: #fff8f4; color: var(--muted); font-size: 10px; font-weight: 600; }
+        .employee-table td { padding: 13px 20px; border-bottom: 1px solid rgba(242,224,213,.55); font-size: 12px; white-space: nowrap; }
+        .employee-table tbody tr:last-child td { border-bottom: 0; }
+        .employee-identity { display: flex; align-items: center; gap: 10px; }
+        .employee-avatar { display: grid; width: 38px; height: 38px; flex: 0 0 auto; place-items: center; overflow: hidden; border-radius: 14px; background: #eaf9fc; color: #2b8a92; font-family: "Baloo 2", sans-serif; font-size: 12px; font-weight: 800; }
+        .employee-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .employee-table tbody tr:nth-child(4n + 2) .employee-avatar { background: #fff0f5; color: #c22a55; }
+        .employee-table tbody tr:nth-child(4n + 3) .employee-avatar { background: #fff8e9; color: #9a6a13; }
+        .employee-table tbody tr:nth-child(4n) .employee-avatar { background: #f0edfc; color: #6554a3; }
+        .employee-name { display: block; font-weight: 800; }
+        .employee-role { display: block; margin-top: 3px; color: var(--muted); font-size: 10px; }
+        .payment-status { display: inline-flex; align-items: center; gap: 6px; padding: 5px 8px; border-radius: 999px; background: #e8f6f7; color: #2b8a92; font-size: 10px; font-weight: 700; }
+        .payment-status::before { width: 6px; height: 6px; border-radius: 50%; background: currentColor; content: ""; }
+        .payment-status.unpaid { background: #fff0f2; color: #c22a35; }
+        .empty-results { padding: 28px 20px; color: var(--muted); font-size: 12px; text-align: center; }
+        .demo-note { margin: 13px 0 0; color: var(--muted); font-size: 10px; line-height: 1.5; }
+        .dashboard-message { margin: 16px 0 0; padding: 12px 14px; border: 1px solid rgba(100,182,191,.3); border-radius: 14px; background: #eaf9fc; color: #2b737a; font-size: 12px; }
+        .dashboard-message.error { border-color: rgba(216,31,39,.2); background: #fff0f2; color: #a8202b; }
+
+        .profile-dialog { width: min(540px, calc(100% - 32px)); max-height: min(88dvh, 760px); padding: 0; overflow-y: auto; border: 1px solid var(--line); border-radius: 26px; background: var(--paper); color: var(--ink); box-shadow: 0 24px 70px rgba(41,52,95,.25); }
+        .profile-dialog::backdrop { background: rgba(41,52,95,.38); backdrop-filter: blur(4px); }
+        .profile-form { display: grid; gap: 20px; padding: clamp(20px, 5vw, 32px); }
+        .profile-dialog-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+        .profile-dialog-header h2 { margin: 0; color: var(--red); font-family: "Baloo 2", sans-serif; font-size: 27px; line-height: 1.1; }
+        .profile-dialog-header p { margin: 7px 0 0; color: var(--muted); font-size: 12px; }
+        .dialog-close { display: grid; width: 38px; height: 38px; flex: 0 0 auto; place-items: center; border: 0; border-radius: 50%; background: #fff0f5; color: var(--red); font-size: 22px; }
+        .profile-fields { display: grid; gap: 14px; }
+        .profile-fields label { display: grid; gap: 7px; font-size: 11px; font-weight: 800; }
+        .profile-fields input, .profile-fields select { width: 100%; min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 13px; outline: 0; background: var(--paper); color: var(--ink); font: inherit; font-size: 12px; }
+        .profile-fields input:focus, .profile-fields select:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(100,182,191,.16); }
+        .profile-photo-row { display: flex; align-items: center; gap: 12px; }
+        .profile-avatar { display: grid; width: 58px; height: 58px; flex: 0 0 auto; place-items: center; overflow: hidden; border-radius: 19px; background: linear-gradient(140deg, var(--blue), var(--pink)); color: #fff; font-family: "Baloo 2", sans-serif; font-size: 18px; font-weight: 800; }
+        .profile-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .profile-photo-control { flex: 1; }
+        .profile-photo-control input { min-height: 0; padding: 9px; background: #fffaf7; }
+        .profile-photo-note { margin: 0; color: var(--muted); font-size: 10px; font-weight: 500; }
+        .profile-form-actions { display: flex; justify-content: flex-end; gap: 9px; padding-top: 4px; }
+        .profile-form-actions button { min-height: 42px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); font-size: 11px; font-weight: 800; }
+        .profile-form-actions .save-profile { border-color: var(--blue); background: var(--blue); color: #fff; }
+        .animator-dashboard { min-height: 100vh; background: linear-gradient(135deg, #f3fbfc, #fffaf7); }
+        .animator-welcome { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 26px; }
+        .animator-profile-card { display: flex; align-items: center; gap: 12px; padding: 10px 16px 10px 10px; border: 1px solid var(--line); border-radius: 22px; background: var(--paper); box-shadow: 0 8px 24px rgba(100,182,191,.08); }
+        .animator-profile-photo { display: grid; width: 54px; height: 54px; place-items: center; overflow: hidden; border-radius: 18px; background: linear-gradient(140deg, var(--blue), var(--pink)); color: #fff; font-family: "Baloo 2", sans-serif; font-size: 18px; font-weight: 800; }
+        .animator-profile-photo img { width: 100%; height: 100%; object-fit: cover; }
+        .animator-profile-card strong { display: block; color: var(--ink); font-size: 12px; font-weight: 800; }
+        .animator-profile-card small { display: block; margin-top: 3px; color: var(--muted); font-size: 10px; }
+        .animator-filters .status-filter[data-animator-filter="paid"][aria-pressed="true"] { border-color: #db82ad; background: #db82ad; }
+        .status-filter.register-toggle { border-color: var(--red); background: var(--red); color: #fff; }
+        .status-filter.register-toggle:hover { background: #b51c25; }
+        .event-form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; align-items: end; gap: 12px; padding: 16px 20px; border-top: 1px solid var(--line); background: linear-gradient(100deg, #f3fbfc, #fff5f7); }
+        .event-form label { display: grid; gap: 6px; color: var(--ink); font-size: 10px; font-weight: 800; }
+        .event-form input { width: 100%; min-height: 42px; padding: 0 12px; border: 1px solid var(--line); border-radius: 13px; outline: 0; background: var(--paper); color: var(--ink); font: inherit; font-size: 12px; }
+        .event-form input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(100,182,191,.16); }
+        .event-form .submit { min-width: 150px; min-height: 42px; margin: 0; padding: 0 16px; font-size: 11px; }
+        .animator-empty-cell { padding: 28px 20px; color: var(--muted); font-size: 12px; text-align: center; }
+
+        @media (max-width: 900px) {
+            .page { grid-template-columns: minmax(0, .9fr) minmax(380px, 1fr); }
+            .story { padding-right: 36px; padding-left: 36px; }
+            h1 { font-size: clamp(42px, 6vw, 60px); letter-spacing: -3px; }
+            .dashboard-header { padding-right: 24px; padding-left: 24px; }
+            .employee-panel-header { align-items: flex-start; flex-direction: column; }
+            .directory-controls { width: 100%; justify-content: flex-start; }
+            .search-field { flex: 1; }
+            .animator-welcome { align-items: flex-start; flex-direction: column; }
+            .event-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .event-form .submit { grid-column: 1 / -1; }
+        }
+
+        @media (max-width: 700px) {
+            .page { display: block; padding: 0; }
+            .story { display: none; }
+            .auth-side { min-height: 100vh; padding: 34px 24px; }
+            .auth-box { max-width: 420px; }
+            .mobile-brand { display: inline-flex; margin-bottom: 32px; color: var(--red); }
+            .auth-box { padding: 28px 22px; }
+            .auth-heading { font-size: 29px; }
+            .dashboard-main { width: min(100% - 32px, 1120px); padding-top: 34px; }
+            .dashboard-title-row { align-items: stretch; flex-direction: column; }
+            .period-picker { width: 100%; }
+            .period-label { text-align: left; }
+            .summary-grid { grid-template-columns: 1fr; gap: 9px; margin: 22px 0; }
+            .summary-card { padding: 14px 16px; }
+            .summary-card strong { margin-top: 7px; font-size: 20px; }
+            .employee-panel-header { align-items: stretch; flex-direction: column; gap: 14px; padding: 16px; }
+            .directory-controls { align-items: stretch; flex-direction: column; }
+            .search-field { width: 100%; }
+            .status-filters { width: 100%; }
+            .status-filter { flex: 1; }
+            .employee-table { min-width: 540px; }
+            .employee-table th, .employee-table td { padding-right: 12px; padding-left: 12px; }
+            .dashboard-header { align-items: stretch; flex-direction: column; gap: 12px; padding: 14px 16px; }
+            .dashboard-actions { width: 100%; justify-content: space-between; }
+            .dashboard-user { gap: 7px; }
+            .notifications-panel { right: 0; }
+            .event-form { grid-template-columns: 1fr; padding: 14px 16px; }
+            .event-form .submit { grid-column: auto; width: 100%; }
+            .profile-dialog { max-height: 90dvh; }
+            .profile-form-actions { position: sticky; bottom: -1px; margin: 0 -2px -2px; padding: 12px 0 2px; background: var(--paper); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+        }
+    </style>
+</head>
+<body>
+    <main class="page">
+        <aside class="story" aria-label="Sobre a Pincelada Janota">
+            <a class="brand" href="#" aria-label="Pincelada Janota - início">
+                <span class="brand-mark" aria-hidden="true">PJ</span>
+                <span class="brand-name">Pincelada Janota<small>Empresa-mãe da Magia das Cores</small></span>
+            </a>
+
+            <div class="story-content">
+                <p class="eyebrow">Gestão interna · Pincelada Janota</p>
+                <h1>Organizar pagamentos.<br><span>Criar magia.</span></h1>
+                <p class="story-copy">A área interna da Pincelada Janota, empresa-mãe da Magia das Cores. Salários e pagamentos da equipa, reunidos num só lugar.</p>
+
+                <div class="story-art" aria-label="Pincelada Janota e Magia das Cores">
+                    <span class="story-art-mark" aria-hidden="true">PJ</span>
+                    <span class="story-art-copy">Mais cor em cada dia<small>Magia das Cores · Pincelada Janota</small></span>
+                </div>
+            </div>
+
+            <footer class="story-footer">
+                <span>© 2026 Pincelada Janota</span>
+                <a href="mailto:festas.magiadascores@gmail.com">Precisa de ajuda?</a>
+            </footer>
+        </aside>
+
+        <section class="auth-side" aria-labelledby="auth-title">
+            <div class="auth-box">
+                <a class="brand mobile-brand" href="#" aria-label="Pincelada Janota - início">
+                    <span class="brand-mark" aria-hidden="true">PJ</span>
+                    <span class="brand-name">Pincelada Janota<small>Empresa-mãe da Magia das Cores</small></span>
+                </a>
+
+                <h2 class="auth-heading" id="auth-title">Bem-vindo de volta</h2>
+                <p class="auth-subtitle" id="auth-subtitle">Entre na sua conta para gerir os pagamentos da Pincelada Janota.</p>
+
+                <div class="tabs" role="tablist" aria-label="Acesso à conta">
+                    <button class="tab" id="login-tab" type="button" role="tab" aria-selected="true" aria-controls="auth-form" data-mode="login">Iniciar sessão</button>
+                    <button class="tab" id="register-tab" type="button" role="tab" aria-selected="false" aria-controls="auth-form" data-mode="register">Criar conta</button>
+                </div>
+
+                <form id="auth-form">
+                    <div class="fields">
+                        <div class="field" id="first-name-field" hidden>
+                            <label for="first-name">Primeiro nome</label>
+                            <input id="first-name" name="first_name" type="text" autocomplete="given-name" placeholder="O seu primeiro nome" disabled>
+                        </div>
+
+                        <div class="field" id="last-name-field" hidden>
+                            <label for="last-name">Último nome</label>
+                            <input id="last-name" name="last_name" type="text" autocomplete="family-name" placeholder="O seu último nome" disabled>
+                        </div>
+
+                        <div class="field" id="photo-field" hidden>
+                            <span class="field-label">Fotografia de perfil (opcional)</span>
+                            <label class="photo-picker" for="photo">
+                                <span class="photo-avatar" aria-hidden="true">
+                                    <svg id="photo-placeholder" viewBox="0 0 24 24" fill="none">
+                                        <circle cx="12" cy="8" r="3.5" stroke="currentColor" stroke-width="1.5"/>
+                                        <path d="M5.5 20a6.5 6.5 0 0 1 13 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                    </svg>
+                                    <img id="photo-preview" alt="" hidden>
+                                </span>
+                                <span class="photo-picker-copy">
+                                    <strong id="photo-picker-text">Adicionar fotografia</strong>
+                                    <small>Escolha uma imagem do seu dispositivo</small>
+                                </span>
+                                <input id="photo" name="photo" type="file" accept="image/*" aria-label="Adicionar fotografia de perfil" disabled>
+                            </label>
+                        </div>
+
+                        <div class="field">
+                            <label id="email-label" for="email">Email</label>
+                            <input id="email" name="email" type="email" autocomplete="email" placeholder="nome@empresa.pt" required>
+                        </div>
+
+                        <div class="field">
+                            <label id="password-label" for="password">Palavra-passe</label>
+                            <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Mínimo de 6 caracteres" minlength="6" required>
+                        </div>
+
+                        <div class="form-options" id="login-options">
+                            <button class="text-link" id="forgot-password" type="button">Esqueceu-se?</button>
+                        </div>
+
+                    </div>
+
+                    <button class="submit" id="submit-button" type="submit">Iniciar sessão</button>
+                    <p class="notice" id="form-notice" role="status" aria-live="polite"></p>
+                </form>
+
+                <p class="secure-note">
+                    <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                        <rect x="3" y="7" width="10" height="7" rx="1.5" stroke="currentColor" stroke-width="1.3"/>
+                        <path d="M5.2 7V4.8a2.8 2.8 0 0 1 5.6 0V7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+                    </svg>
+                    Acesso seguro com autenticação da conta
+                </p>
+                <p class="admin-access-note">Administradores entram pelo mesmo formulário; a função é atribuída em segurança no Supabase.</p>
+                <p class="backend-setup-note" id="backend-setup-note" hidden>Para ativar a app, configure o URL e a chave pública (anon) do projeto Supabase.</p>
+            </div>
+        </section>
+
+        <header class="dashboard-header" id="workspace-header" hidden>
+            <a class="brand dashboard-brand" href="#" aria-label="Pincelada Janota - início">
+                <span class="brand-mark" aria-hidden="true">PJ</span>
+                <span class="brand-name">Pincelada Janota<small>Empresa-mãe da Magia das Cores</small></span>
+            </a>
+            <div class="dashboard-actions" id="dashboard-actions">
+                <div class="dashboard-user">
+                    <span class="admin-avatar" id="workspace-avatar" aria-hidden="true">PJ</span>
+                    <span><span id="workspace-name">Conta</span><small id="workspace-role">Utilizador</small></span>
+                </div>
+                <button class="notification-toggle" id="notification-toggle" type="button" aria-label="Abrir notificações" aria-controls="notifications-panel" aria-expanded="false" hidden>
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span class="notification-badge" id="notification-badge" hidden></span>
+                </button>
+                <div class="menu-wrap">
+                    <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Abrir menu" aria-controls="admin-menu" aria-expanded="false">
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </button>
+                    <div class="admin-menu" id="admin-menu" role="menu" hidden>
+                        <button id="edit-profiles" type="button" role="menuitem">Editar perfil</button>
+                        <button id="logout-button" type="button" role="menuitem">Terminar sessão</button>
+                    </div>
+                </div>
+                <section class="notifications-panel" id="notifications-panel" aria-labelledby="notifications-title" hidden>
+                    <div class="notifications-heading">
+                        <h2 id="notifications-title">Notificações</h2>
+                        <button id="mark-notifications-read" type="button">Marcar lidas</button>
+                    </div>
+                    <ul id="notification-list"></ul>
+                    <p class="notifications-empty" id="notifications-empty" hidden>Não tens notificações.</p>
+                </section>
+            </div>
+        </header>
+
+        <section class="dashboard" id="admin-dashboard" aria-labelledby="admin-title" hidden>
+            <div class="dashboard-main">
+                <div class="dashboard-title-row">
+                    <div>
+                        <p class="dashboard-kicker">Pincelada Janota · Magia das Cores</p>
+                        <h1 id="admin-title">Pagamentos dos animadores</h1>
+                        <p class="dashboard-description">Acompanha os eventos realizados e confirma os pagamentos.</p>
+                    </div>
+                    <label class="period-picker">
+                        <span>Escolher mês e ano</span>
+                        <input id="payroll-period" type="month" value="2026-11" aria-label="Escolher mês e ano">
+                        <span class="period-label" id="period-label">Novembro de 2026</span>
+                    </label>
+                </div>
+
+                <div class="summary-grid" aria-live="polite">
+                    <article class="summary-card"><span>Total de eventos</span><strong id="admin-total-amount">€ 0,00</strong></article>
+                    <article class="summary-card"><span>Já pago</span><strong id="admin-paid-amount">€ 0,00</strong></article>
+                    <article class="summary-card pending"><span>Por pagar</span><strong id="admin-pending-amount">€ 0,00</strong></article>
+                </div>
+
+                <section class="employee-panel" aria-labelledby="admin-events-title">
+                    <div class="employee-panel-header">
+                        <div>
+                            <h2 id="admin-events-title">Eventos realizados</h2>
+                            <p>Pesquisa e filtros aplicam-se ao período selecionado.</p>
+                        </div>
+                        <div class="directory-controls">
+                            <label class="search-field">
+                                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                                    <circle cx="8.8" cy="8.8" r="5.8" stroke="currentColor" stroke-width="1.5"/>
+                                    <path d="m13.2 13.2 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                </svg>
+                                <input id="admin-search" type="search" placeholder="Pesquisar animador..." aria-label="Pesquisar animador">
+                            </label>
+                            <div class="status-filters" role="group" aria-label="Filtrar eventos por pagamento">
+                                <button class="status-filter" type="button" data-admin-filter="paid" aria-pressed="false">Pagos <span id="admin-paid-count">0</span></button>
+                                <button class="status-filter" type="button" data-admin-filter="pending" aria-pressed="false">Por pagar <span id="admin-pending-count">0</span></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="table-scroll">
+                        <table class="employee-table">
+                            <thead><tr><th scope="col">Animador</th><th scope="col">Data</th><th scope="col">Valor</th><th scope="col">Estado</th><th scope="col">Ação</th></tr></thead>
+                            <tbody id="admin-event-list"></tbody>
+                        </table>
+                        <p class="empty-results" id="admin-empty" hidden>Não há eventos neste período.</p>
+                    </div>
+                </section>
+                <p class="dashboard-message" id="dashboard-message" role="status" hidden></p>
+            </div>
+        </section>
+
+        <section class="animator-dashboard" id="animator-dashboard" aria-labelledby="animator-title" hidden>
+            <div class="dashboard-main">
+                <div class="animator-welcome">
+                    <div>
+                        <p class="dashboard-kicker">Área do animador</p>
+                        <h1 id="animator-title">Os meus eventos</h1>
+                        <p class="dashboard-description">Consulta os teus registos e acompanha os pagamentos.</p>
+                    </div>
+                    <div class="animator-profile-card">
+                        <span class="animator-profile-photo" id="animator-profile-photo" aria-hidden="true">PJ</span>
+                        <span><strong id="animator-profile-name">Animador</strong><small id="animator-profile-role">Equipa Magia das Cores</small></span>
+                    </div>
+                </div>
+
+                <section class="employee-panel" aria-labelledby="animator-events-heading">
+                    <div class="employee-panel-header">
+                        <div>
+                            <h2 id="animator-events-heading">Registos de eventos</h2>
+                            <p>Os registos apresentados pertencem ao teu perfil.</p>
+                        </div>
+                        <div class="directory-controls">
+                            <label class="search-field">
+                                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                                    <circle cx="8.8" cy="8.8" r="5.8" stroke="currentColor" stroke-width="1.5"/>
+                                    <path d="m13.2 13.2 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                </svg>
+                                <input id="animator-search" type="search" placeholder="Pesquisar por data..." aria-label="Pesquisar registos por data">
+                            </label>
+                            <div class="status-filters animator-filters" role="group" aria-label="Filtrar os meus eventos">
+                                <button class="status-filter" type="button" data-animator-filter="pending" aria-pressed="false">Por pagar</button>
+                                <button class="status-filter" type="button" data-animator-filter="paid" aria-pressed="false">Pago</button>
+                                <button class="status-filter register-toggle" id="toggle-event-form" type="button" aria-expanded="false" aria-controls="event-form">Registar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form class="event-form" id="event-form" hidden>
+                        <label for="event-date">Data do evento<input id="event-date" name="event_date" type="date" required></label>
+                        <label for="event-amount">Valor do evento (€)<input id="event-amount" name="amount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0,00" required></label>
+                        <button class="submit" type="submit">Adicionar registo</button>
+                    </form>
+
+                    <div class="table-scroll">
+                        <table class="employee-table">
+                            <thead><tr><th scope="col">Data</th><th scope="col">Valor</th><th scope="col">Estado</th></tr></thead>
+                            <tbody id="animator-event-list"></tbody>
+                        </table>
+                        <p class="empty-results" id="animator-empty" hidden>Não tens registos para este filtro.</p>
+                    </div>
+                </section>
+                <p class="dashboard-message" id="animator-message" role="status" hidden></p>
+            </div>
+        </section>
+    </main>
+
+    <dialog class="profile-dialog" id="profile-dialog" aria-labelledby="profile-dialog-title">
+        <form class="profile-form" id="profile-form">
+            <header class="profile-dialog-header">
+                <div>
+                    <h2 id="profile-dialog-title">Editar perfil</h2>
+                    <p>Atualize os dados de acesso e a fotografia do perfil.</p>
+                </div>
+                <button class="dialog-close" id="close-profile-dialog" type="button" aria-label="Fechar">×</button>
+            </header>
+
+            <div class="profile-fields">
+                <label for="profile-employee">Colaborador/animador
+                    <select id="profile-employee" required></select>
+                </label>
+                <label for="profile-first-name">Primeiro nome
+                    <input id="profile-first-name" type="text" autocomplete="given-name" required>
+                </label>
+                <label for="profile-last-name">Último nome
+                    <input id="profile-last-name" type="text" autocomplete="family-name" required>
+                </label>
+                <label for="profile-job-title">Função
+                    <input id="profile-job-title" type="text">
+                </label>
+                <label>Fotografia de perfil
+                    <span class="profile-photo-row">
+                        <span class="profile-avatar" id="profile-avatar" aria-hidden="true">PJ</span>
+                        <span class="profile-photo-control">
+                            <input id="profile-photo" type="file" accept="image/*" aria-label="Escolher fotografia de perfil">
+                        </span>
+                    </span>
+                    <small class="profile-photo-note" id="profile-photo-notice" aria-live="polite"></small>
+                </label>
+            </div>
+
+            <div class="profile-form-actions">
+                <button id="cancel-profile" type="button">Cancelar</button>
+                <button class="save-profile" type="submit">Guardar perfil</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script type="module">
+        import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+
+        const SUPABASE_URL = "https://YOUR_PROJECT_ID.supabase.co";
+        const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+        const isBackendConfigured = !SUPABASE_URL.includes("YOUR_") && !SUPABASE_ANON_KEY.includes("YOUR_");
+        const supabase = isBackendConfigured ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+        const profileColumns = "id,first_name,last_name,email,job_title,photo_path,role";
+        const photoBucket = "animator-photos";
+        const currency = new Intl.NumberFormat("pt-PT", { style: "currency", currency: "EUR" });
+
+        const page = document.querySelector(".page");
+        const tabs = document.querySelectorAll(".tab");
+        const form = document.querySelector("#auth-form");
+        const firstNameField = document.querySelector("#first-name-field");
+        const firstNameInput = document.querySelector("#first-name");
+        const lastNameField = document.querySelector("#last-name-field");
+        const lastNameInput = document.querySelector("#last-name");
+        const photoField = document.querySelector("#photo-field");
+        const photoInput = document.querySelector("#photo");
+        const photoPreview = document.querySelector("#photo-preview");
+        const photoPlaceholder = document.querySelector("#photo-placeholder");
+        const photoPickerText = document.querySelector("#photo-picker-text");
+        const emailInput = document.querySelector("#email");
+        const emailField = emailInput.closest(".field");
+        const tabList = document.querySelector('[role="tablist"]');
+        const passwordInput = document.querySelector("#password");
+        const loginOptions = document.querySelector("#login-options");
+        const submitButton = document.querySelector("#submit-button");
+        const forgotPasswordButton = document.querySelector("#forgot-password");
+        const title = document.querySelector("#auth-title");
+        const subtitle = document.querySelector("#auth-subtitle");
+        const notice = document.querySelector("#form-notice");
+        const backendSetupNote = document.querySelector("#backend-setup-note");
+
+        const workspaceHeader = document.querySelector("#workspace-header");
+        const workspaceName = document.querySelector("#workspace-name");
+        const workspaceRole = document.querySelector("#workspace-role");
+        const workspaceAvatar = document.querySelector("#workspace-avatar");
+        const adminDashboard = document.querySelector("#admin-dashboard");
+        const animatorDashboard = document.querySelector("#animator-dashboard");
+        const dashboardMessage = document.querySelector("#dashboard-message");
+        const animatorMessage = document.querySelector("#animator-message");
+        const menuToggle = document.querySelector("#menu-toggle");
+        const adminMenu = document.querySelector("#admin-menu");
+        const editProfilesButton = document.querySelector("#edit-profiles");
+        const logoutButton = document.querySelector("#logout-button");
+        const notificationToggle = document.querySelector("#notification-toggle");
+        const notificationsPanel = document.querySelector("#notifications-panel");
+        const notificationBadge = document.querySelector("#notification-badge");
+        const notificationList = document.querySelector("#notification-list");
+        const notificationsEmpty = document.querySelector("#notifications-empty");
+        const markNotificationsRead = document.querySelector("#mark-notifications-read");
+
+        const adminSearch = document.querySelector("#admin-search");
+        const payrollPeriod = document.querySelector("#payroll-period");
+        const periodLabel = document.querySelector("#period-label");
+        const adminEventList = document.querySelector("#admin-event-list");
+        const adminEmpty = document.querySelector("#admin-empty");
+        const adminFilterButtons = document.querySelectorAll("[data-admin-filter]");
+        const animatorSearch = document.querySelector("#animator-search");
+        const animatorEventList = document.querySelector("#animator-event-list");
+        const animatorEmpty = document.querySelector("#animator-empty");
+        const animatorFilterButtons = document.querySelectorAll("[data-animator-filter]");
+        const eventForm = document.querySelector("#event-form");
+        const eventDateInput = document.querySelector("#event-date");
+        const eventAmountInput = document.querySelector("#event-amount");
+        const eventFormToggle = document.querySelector("#toggle-event-form");
+        const animatorProfileName = document.querySelector("#animator-profile-name");
+        const animatorProfileRole = document.querySelector("#animator-profile-role");
+        const animatorProfilePhoto = document.querySelector("#animator-profile-photo");
+
+        const profileDialog = document.querySelector("#profile-dialog");
+        const profileForm = document.querySelector("#profile-form");
+        const profileEmployeeLabel = document.querySelector("#profile-employee").parentElement;
+        const profileEmployee = document.querySelector("#profile-employee");
+        const profileFirstName = document.querySelector("#profile-first-name");
+        const profileLastName = document.querySelector("#profile-last-name");
+        const profileJobTitle = document.querySelector("#profile-job-title");
+        const profilePhoto = document.querySelector("#profile-photo");
+        const profileAvatar = document.querySelector("#profile-avatar");
+        const profilePhotoNotice = document.querySelector("#profile-photo-notice");
+
+        let mode = "login";
+        let currentProfile = null;
+        let adminEvents = [];
+        let animatorEvents = [];
+        let currentPeriod = payrollPeriod.value;
+        let adminFilter = "all";
+        let animatorFilter = "all";
+        let profileOptions = [];
+        let signupPhotoPreviewUrl = "";
+        let profilePhotoPreviewUrl = "";
+        let notificationChannel = null;
+        let notifications = [];
+        let notificationTimer = 0;
+
+        backendSetupNote.hidden = isBackendConfigured;
+
+        function errorMessage(error) {
+            return error && typeof error.message === "string"
+                ? error.message
+                : "Ocorreu um erro inesperado. Tenta novamente.";
+        }
+
+        function showNotice(element, message, isError) {
+            element.textContent = message;
+            element.hidden = false;
+            element.classList.add("visible");
+            element.classList.toggle("error", Boolean(isError));
+        }
+
+        function hideNotice(element) {
+            element.hidden = true;
+            element.classList.remove("visible", "error");
+            element.textContent = "";
+        }
+
+        function requireBackend() {
+            if (supabase) return true;
+            showNotice(notice, "Configura o URL e a chave anon do Supabase no início do módulo JavaScript.", true);
+            return false;
+        }
+
+        function normalizeSearch(value) {
+            return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+        }
+
+        function fullName(profile) {
+            return [profile.first_name, profile.last_name].filter(Boolean).join(" ");
+        }
+
+        function initials(profile) {
+            return [profile.first_name, profile.last_name]
+                .filter(Boolean)
+                .map((part) => part[0])
+                .join("")
+                .toUpperCase();
+        }
+
+        function formatDate(value) {
+            return new Intl.DateTimeFormat("pt-PT").format(new Date(value + "T12:00:00"));
+        }
+
+        function formatPeriod(value) {
+            const [year, month] = value.split("-").map(Number);
+            const label = new Intl.DateTimeFormat("pt-PT", { month: "long", year: "numeric" })
+                .format(new Date(year, month - 1, 1));
+            return label.charAt(0).toLocaleUpperCase("pt-PT") + label.slice(1);
+        }
+
+        async function signedPhotoUrl(profile) {
+            if (!profile.photo_path) return "";
+            const { data, error } = await supabase.storage
+                .from(photoBucket)
+                .createSignedUrl(profile.photo_path, 3600);
+            if (error) throw error;
+            return data.signedUrl;
+        }
+
+        function setAvatar(element, profile, photoUrl) {
+            element.replaceChildren();
+            if (photoUrl) {
+                const image = document.createElement("img");
+                image.src = photoUrl;
+                image.alt = "";
+                element.append(image);
+            } else {
+                element.textContent = initials(profile) || "PJ";
+            }
+        }
+
+        function showWorkspaceMessage(message, isError) {
+            const element = currentProfile && currentProfile.role === "animator"
+                ? animatorMessage
+                : dashboardMessage;
+            showNotice(element, message, isError);
+        }
+
+        async function loadCurrentProfile(userId) {
+            const { data, error } = await supabase
+                .from("profiles")
+                .select(profileColumns)
+                .eq("id", userId)
+                .single();
+            if (error) throw error;
+            if (!data) throw new Error("Não foi encontrado um perfil associado a esta conta.");
+            return data;
+        }
+
+        async function routeAuthenticatedUser(user) {
+            const profile = await loadCurrentProfile(user.id);
+            if (profile.role !== "admin" && profile.role !== "animator") {
+                throw new Error("Esta conta não tem uma função válida. Contacta o administrador.");
+            }
+
+            currentProfile = profile;
+            const avatarUrl = await signedPhotoUrl(profile);
+            workspaceName.textContent = fullName(profile) || profile.email;
+            workspaceRole.textContent = profile.role === "admin"
+                ? "Administrador · Pincelada Janota"
+                : profile.job_title || "Animador · Magia das Cores";
+            setAvatar(workspaceAvatar, profile, avatarUrl);
+            notificationToggle.hidden = profile.role !== "animator";
+            editProfilesButton.textContent = profile.role === "admin"
+                ? "Editar perfil de animador"
+                : "Editar o meu perfil";
+
+            if (notificationChannel) {
+                await supabase.removeChannel(notificationChannel);
+                notificationChannel = null;
+            }
+
+            if (profile.role === "admin") {
+                await loadAdminEvents();
+                adminDashboard.hidden = false;
+                animatorDashboard.hidden = true;
+            } else {
+                const animatorPhotoUrl = avatarUrl;
+                animatorProfileName.textContent = fullName(profile);
+                animatorProfileRole.textContent = profile.job_title || "Animador · Magia das Cores";
+                setAvatar(animatorProfilePhoto, profile, animatorPhotoUrl);
+                await loadAnimatorEvents();
+                await loadNotifications();
+                subscribeToNotifications(profile.id);
+                adminDashboard.hidden = true;
+                animatorDashboard.hidden = false;
+            }
+
+            workspaceHeader.hidden = false;
+            page.classList.add("admin-mode");
+        }
+
+        async function uploadPhoto(profileId, file) {
+            const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+            if (!allowedTypes.includes(file.type)) {
+                throw new Error("A fotografia tem de estar em formato JPG, PNG ou WEBP.");
+            }
+            if (file.size > 5 * 1024 * 1024) {
+                throw new Error("A fotografia não pode ultrapassar 5 MB.");
+            }
+
+            const extension = file.type === "image/jpeg" ? "jpg" : file.type.split("/")[1];
+            const path = profileId + "/" + crypto.randomUUID() + "." + extension;
+            const { error } = await supabase.storage.from(photoBucket).upload(path, file, {
+                cacheControl: "3600",
+                contentType: file.type,
+                upsert: false
+            });
+            if (error) throw error;
+            return path;
+        }
+
+        async function refreshWorkspacePhoto(profile) {
+            const photoUrl = await signedPhotoUrl(profile);
+            setAvatar(workspaceAvatar, profile, photoUrl);
+            if (profile.role === "animator") setAvatar(animatorProfilePhoto, profile, photoUrl);
+        }
+
+        async function loadAdminEvents() {
+            const [year, month] = currentPeriod.split("-").map(Number);
+            const endDate = new Date(Date.UTC(year, month, 1)).toISOString().slice(0, 10);
+            const { data, error } = await supabase
+                .from("events")
+                .select("id,animator_id,event_date,amount,status,animator:profiles!events_animator_id_fkey(id,first_name,last_name,photo_path,job_title)")
+                .gte("event_date", currentPeriod + "-01")
+                .lt("event_date", endDate)
+                .order("event_date", { ascending: false })
+                .order("created_at", { ascending: false });
+            if (error) throw error;
+            adminEvents = data;
+            document.querySelector("#period-label").textContent = formatPeriod(currentPeriod);
+            renderAdminEvents();
+        }
+
+        function renderAdminEvents() {
+            const total = adminEvents.reduce((sum, item) => sum + Number(item.amount), 0);
+            const paidEvents = adminEvents.filter((item) => item.status === "paid");
+            const paid = paidEvents.reduce((sum, item) => sum + Number(item.amount), 0);
+            document.querySelector("#admin-total-amount").textContent = currency.format(total);
+            document.querySelector("#admin-paid-amount").textContent = currency.format(paid);
+            document.querySelector("#admin-pending-amount").textContent = currency.format(total - paid);
+            document.querySelector("#admin-paid-count").textContent = String(paidEvents.length);
+            document.querySelector("#admin-pending-count").textContent = String(adminEvents.length - paidEvents.length);
+            adminFilterButtons.forEach((button) => {
+                button.setAttribute("aria-pressed", String(button.dataset.adminFilter === adminFilter));
+            });
+
+            const query = normalizeSearch(adminSearch.value.trim());
+            const visibleEvents = adminEvents.filter((item) => {
+                const name = item.animator ? fullName(item.animator) : "";
+                const matchesSearch = normalizeSearch(name + " " + item.event_date).includes(query);
+                const matchesFilter = adminFilter === "all"
+                    || (adminFilter === "paid" ? item.status === "paid" : item.status === "pending");
+                return matchesSearch && matchesFilter;
+            });
+
+            adminEventList.replaceChildren();
+            adminEmpty.hidden = visibleEvents.length > 0;
+            visibleEvents.forEach((item) => {
+                const row = document.createElement("tr");
+                const animatorCell = document.createElement("td");
+                const animator = item.animator ? fullName(item.animator) : "Perfil indisponível";
+                animatorCell.textContent = animator;
+                const dateCell = document.createElement("td");
+                dateCell.textContent = formatDate(item.event_date);
+                const amountCell = document.createElement("td");
+                amountCell.textContent = currency.format(Number(item.amount));
+                const statusCell = document.createElement("td");
+                const status = document.createElement("span");
+                const actionCell = document.createElement("td");
+                status.className = item.status === "paid" ? "payment-status" : "payment-status unpaid";
+                status.textContent = item.status === "paid" ? "Pago" : "Por pagar";
+                statusCell.append(status);
+
+                if (item.status === "pending") {
+                    const button = document.createElement("button");
+                    button.className = "mark-paid-button";
+                    button.type = "button";
+                    button.textContent = "Marcar como pago";
+                    button.setAttribute("aria-label", "Marcar o evento de " + animator + " de " + formatDate(item.event_date) + " como pago");
+                    button.addEventListener("click", () => markEventPaid(item, button));
+                    actionCell.append(button);
+                } else {
+                    actionCell.textContent = "—";
+                }
+
+                row.append(animatorCell, dateCell, amountCell, statusCell, actionCell);
+                adminEventList.append(row);
+            });
+
+            if (visibleEvents.length === 0) {
+                adminEmpty.textContent = adminEvents.length === 0
+                    ? "Não há eventos neste período."
+                    : "Não foram encontrados eventos com estes filtros.";
+            }
+        }
+
+        async function markEventPaid(item, button) {
+            button.disabled = true;
+            try {
+                const { data, error } = await supabase
+                    .from("events")
+                    .update({ status: "paid" })
+                    .eq("id", item.id)
+                    .eq("status", "pending")
+                    .select("id")
+                    .maybeSingle();
+                if (error) throw error;
+                if (!data) {
+                    await loadAdminEvents();
+                    showWorkspaceMessage("Este evento já foi atualizado por outro administrador.", true);
+                    return;
+                }
+                await loadAdminEvents();
+                showWorkspaceMessage("Pagamento confirmado. O animador receberá uma notificação.", false);
+            } catch (error) {
+                button.disabled = false;
+                showWorkspaceMessage(errorMessage(error), true);
+            }
+        }
+
+        async function loadAnimatorEvents() {
+            const { data, error } = await supabase
+                .from("events")
+                .select("id,event_date,amount,status,created_at")
+                .eq("animator_id", currentProfile.id)
+                .order("event_date", { ascending: false })
+                .order("created_at", { ascending: false });
+            if (error) throw error;
+            animatorEvents = data;
+            renderAnimatorEvents();
+        }
+
+        function renderAnimatorEvents() {
+            const query = normalizeSearch(animatorSearch.value.trim());
+            const visibleEvents = animatorEvents.filter((item) => {
+                const matchesSearch = normalizeSearch(formatDate(item.event_date) + " " + item.amount).includes(query);
+                const matchesFilter = animatorFilter === "all" || item.status === animatorFilter;
+                return matchesSearch && matchesFilter;
+            });
+            animatorEventList.replaceChildren();
+            animatorEmpty.hidden = visibleEvents.length > 0;
+
+            visibleEvents.forEach((item) => {
+                const row = document.createElement("tr");
+                const dateCell = document.createElement("td");
+                dateCell.textContent = formatDate(item.event_date);
+                const amountCell = document.createElement("td");
+                amountCell.textContent = currency.format(Number(item.amount));
+                const statusCell = document.createElement("td");
+                const status = document.createElement("span");
+                status.className = item.status === "paid" ? "payment-status" : "payment-status unpaid";
+                status.textContent = item.status === "paid" ? "Pago" : "Por pagar";
+                statusCell.append(status);
+                row.append(dateCell, amountCell, statusCell);
+                animatorEventList.append(row);
+            });
+
+            if (visibleEvents.length === 0) {
+                animatorEmpty.textContent = animatorEvents.length === 0
+                    ? "Ainda não tens eventos registados."
+                    : "Não há eventos que correspondam a este filtro.";
+            }
+
+            animatorFilterButtons.forEach((button) => {
+                button.setAttribute("aria-pressed", String(button.dataset.animatorFilter === animatorFilter));
+            });
+        }
+
+        async function loadNotifications() {
+            const { data, error } = await supabase
+                .from("notifications")
+                .select("id,event_id,message,created_at,read_at")
+                .eq("recipient_id", currentProfile.id)
+                .order("created_at", { ascending: false })
+                .limit(30);
+            if (error) throw error;
+            notifications = data;
+            renderNotifications();
+        }
+
+        function renderNotifications() {
+            notificationList.replaceChildren();
+            const unread = notifications.filter((item) => !item.read_at).length;
+            notificationBadge.textContent = String(unread);
+            notificationBadge.hidden = unread === 0;
+            notificationsEmpty.hidden = notifications.length > 0;
+
+            notifications.forEach((item) => {
+                const listItem = document.createElement("li");
+                const button = document.createElement("button");
+                const message = document.createElement("span");
+                const time = document.createElement("time");
+                listItem.className = item.read_at ? "notification-item" : "notification-item unread";
+                button.type = "button";
+                button.className = "notification-message";
+                button.textContent = item.message;
+                time.dateTime = item.created_at;
+                time.textContent = new Intl.DateTimeFormat("pt-PT", {
+                    dateStyle: "short",
+                    timeStyle: "short"
+                }).format(new Date(item.created_at));
+                message.append(button, time);
+                listItem.append(message);
+                button.addEventListener("click", () => markNotificationRead(item));
+                notificationList.append(listItem);
+            });
+        }
+
+        async function markNotificationRead(item) {
+            if (item.read_at) return;
+            try {
+                const readAt = new Date().toISOString();
+                const { error } = await supabase
+                    .from("notifications")
+                    .update({ read_at: readAt })
+                    .eq("id", item.id)
+                    .eq("recipient_id", currentProfile.id);
+                if (error) throw error;
+                item.read_at = readAt;
+                renderNotifications();
+            } catch (error) {
+                showWorkspaceMessage(errorMessage(error), true);
+            }
+        }
+
+        function subscribeToNotifications(profileId) {
+            notificationChannel = supabase
+                .channel("animator-notifications-" + profileId)
+                .on("postgres_changes", {
+                    event: "INSERT",
+                    schema: "public",
+                    table: "notifications",
+                    filter: "recipient_id=eq." + profileId
+                }, (payload) => {
+                    notifications.unshift(payload.new);
+                    renderNotifications();
+                    animatorMessage.textContent = payload.new.message;
+                    animatorMessage.hidden = false;
+                    animatorMessage.classList.add("visible");
+                    window.clearTimeout(notificationTimer);
+                    notificationTimer = window.setTimeout(() => {
+                        animatorMessage.hidden = true;
+                        animatorMessage.classList.remove("visible");
+                    }, 8000);
+                })
+                .subscribe((status) => {
+                    if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") {
+                        showWorkspaceMessage("Não foi possível ligar as notificações em tempo real. Atualiza a página para verificar novamente.", true);
+                    }
+                });
+        }
+
+        async function uploadAndSavePhoto(profile, file) {
+            const newPath = await uploadPhoto(profile.id, file);
+            const { data, error } = await supabase
+                .from("profiles")
+                .update({ photo_path: newPath })
+                .eq("id", profile.id)
+                .select(profileColumns)
+                .single();
+            if (error) {
+                const { error: cleanupError } = await supabase.storage.from(photoBucket).remove([newPath]);
+                if (cleanupError) {
+                    throw new Error(errorMessage(error) + " A limpeza da fotografia temporária também falhou: " + errorMessage(cleanupError));
+                }
+                throw error;
+            }
+            if (profile.photo_path) {
+                const { error: cleanupError } = await supabase.storage.from(photoBucket).remove([profile.photo_path]);
+                if (cleanupError) showWorkspaceMessage("Perfil atualizado, mas não foi possível remover a fotografia anterior: " + errorMessage(cleanupError), true);
+            }
+            return data;
+        }
+
+        async function loadProfilePhoto(profile) {
+            const photoUrl = await signedPhotoUrl(profile);
+            setAvatar(profileAvatar, profile, photoUrl);
+        }
+
+        function clearProfilePhotoPreview() {
+            if (profilePhotoPreviewUrl) URL.revokeObjectURL(profilePhotoPreviewUrl);
+            profilePhotoPreviewUrl = "";
+            profilePhoto.value = "";
+            profilePhotoNotice.textContent = "";
+        }
+
+        async function loadProfileFields() {
+            clearProfilePhotoPreview();
+            const profile = profileOptions.find((item) => item.id === profileEmployee.value);
+            if (!profile) throw new Error("Seleciona um perfil válido.");
+            profileFirstName.value = profile.first_name;
+            profileLastName.value = profile.last_name;
+            profileJobTitle.value = profile.job_title || "";
+            await loadProfilePhoto(profile);
+        }
+
+        async function openProfileDialog() {
+            let query = supabase.from("profiles").select(profileColumns).order("first_name");
+            if (currentProfile.role === "admin") {
+                query = query.eq("role", "animator");
+            } else {
+                query = query.eq("id", currentProfile.id);
+            }
+            const { data, error } = await query;
+            if (error) throw error;
+            profileOptions = data;
+            if (profileOptions.length === 0) {
+                throw new Error("Ainda não existem perfis de animador para editar.");
+            }
+
+            profileEmployee.replaceChildren();
+            profileOptions.forEach((profile) => {
+                const option = document.createElement("option");
+                option.value = profile.id;
+                option.textContent = fullName(profile);
+                profileEmployee.append(option);
+            });
+            profileEmployeeLabel.hidden = currentProfile.role !== "admin";
+            profileEmployee.disabled = currentProfile.role !== "admin";
+            profileEmployee.value = currentProfile.role === "admin" ? profileOptions[0].id : currentProfile.id;
+            await loadProfileFields();
+            profileDialog.showModal();
+        }
+
+        function closeWorkspaceMenu() {
+            adminMenu.hidden = true;
+            menuToggle.setAttribute("aria-expanded", "false");
+        }
+
+        function closeNotifications() {
+            notificationsPanel.hidden = true;
+            notificationToggle.setAttribute("aria-expanded", "false");
+        }
+
+        function setAuthMode(nextMode) {
+            mode = nextMode;
+            const isRegister = mode === "register";
+            const isRecovery = mode === "recovery";
+            tabs.forEach((tab) => tab.setAttribute("aria-selected", String(tab.dataset.mode === mode)));
+            firstNameField.hidden = !isRegister;
+            firstNameInput.disabled = !isRegister;
+            firstNameInput.required = isRegister;
+            lastNameField.hidden = !isRegister;
+            lastNameInput.disabled = !isRegister;
+            lastNameInput.required = isRegister;
+            photoField.hidden = !isRegister;
+            photoInput.disabled = !isRegister;
+            tabList.hidden = isRecovery;
+            emailField.hidden = isRecovery;
+            emailInput.disabled = isRecovery;
+            emailInput.required = !isRecovery;
+            loginOptions.hidden = isRegister || isRecovery;
+            title.textContent = isRegister
+                ? "Cria a tua conta"
+                : isRecovery
+                    ? "Redefinir palavra-passe"
+                    : "Bem-vindo de volta";
+            subtitle.textContent = isRegister
+                ? "Regista-te para aceder à tua área de animador."
+                : isRecovery
+                    ? "Escolhe uma nova palavra-passe para a tua conta."
+                    : "Entra para gerir os pagamentos da Pincelada Janota.";
+            passwordInput.autocomplete = isRegister || isRecovery ? "new-password" : "current-password";
+            passwordInput.placeholder = "Mínimo de 6 caracteres";
+            submitButton.textContent = isRegister
+                ? "Criar conta"
+                : isRecovery
+                    ? "Guardar nova palavra-passe"
+                    : "Iniciar sessão";
+            hideNotice(notice);
+        }
+
+        if (supabase) {
+            supabase.auth.onAuthStateChange((event) => {
+                if (event === "PASSWORD_RECOVERY") setAuthMode("recovery");
+            });
+        }
+
+        async function signUp() {
+            const photo = photoInput.files[0];
+            const { data, error } = await supabase.auth.signUp({
+                email: emailInput.value.trim(),
+                password: passwordInput.value,
+                options: {
+                    data: {
+                        first_name: firstNameInput.value.trim(),
+                        last_name: lastNameInput.value.trim()
+                    }
+                }
+            });
+            if (error) throw error;
+            if (!data.user) throw new Error("A conta não foi criada. Tenta novamente.");
+
+            if (!data.session) {
+                showNotice(notice, "Conta criada. Confirma o email e inicia sessão; depois podes adicionar a fotografia no teu perfil.", false);
+                return;
+            }
+
+            await routeAuthenticatedUser(data.user);
+            if (photo) {
+                try {
+                    currentProfile = await uploadAndSavePhoto(currentProfile, photo);
+                    await refreshWorkspacePhoto(currentProfile);
+                } catch (error) {
+                    showWorkspaceMessage("A conta foi criada, mas a fotografia não foi guardada: " + errorMessage(error), true);
+                }
+            }
+            if (signupPhotoPreviewUrl) URL.revokeObjectURL(signupPhotoPreviewUrl);
+            signupPhotoPreviewUrl = "";
+        }
+
+        async function signIn() {
+            const { data, error } = await supabase.auth.signInWithPassword({
+                email: emailInput.value.trim(),
+                password: passwordInput.value
+            });
+            if (error) throw error;
+            if (!data.user) throw new Error("Não foi possível iniciar sessão.");
+            await routeAuthenticatedUser(data.user);
+        }
+
+        async function saveRecoveredPassword() {
+            const { data, error } = await supabase.auth.updateUser({ password: passwordInput.value });
+            if (error) throw error;
+            if (!data.user) throw new Error("A palavra-passe não foi atualizada.");
+            await routeAuthenticatedUser(data.user);
+            showWorkspaceMessage("A palavra-passe foi atualizada.", false);
+        }
+
+        async function resetPassword() {
+            if (!requireBackend()) return;
+            if (!emailInput.value.trim() || !emailInput.checkValidity()) {
+                emailInput.reportValidity();
+                return;
+            }
+            const { error } = await supabase.auth.resetPasswordForEmail(emailInput.value.trim(), {
+                redirectTo: window.location.origin + window.location.pathname
+            });
+            if (error) throw error;
+            showNotice(notice, "Se existir uma conta para este email, receberás uma mensagem para redefinir a palavra-passe.", false);
+        }
+
+        tabs.forEach((tab) => tab.addEventListener("click", () => setAuthMode(tab.dataset.mode)));
+        form.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            if (!form.reportValidity() || !requireBackend()) return;
+            submitButton.disabled = true;
+            try {
+                if (mode === "register") await signUp();
+                else if (mode === "recovery") await saveRecoveredPassword();
+                else await signIn();
+            } catch (error) {
+                showNotice(notice, errorMessage(error), true);
+            } finally {
+                submitButton.disabled = false;
+            }
+        });
+
+        forgotPasswordButton.addEventListener("click", async () => {
+            try {
+                await resetPassword();
+            } catch (error) {
+                showNotice(notice, errorMessage(error), true);
+            }
+        });
+
+        photoInput.addEventListener("change", () => {
+            const file = photoInput.files[0];
+            if (!file) return;
+            if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 5 * 1024 * 1024) {
+                photoInput.value = "";
+                showNotice(notice, "Escolhe uma imagem JPG, PNG ou WEBP até 5 MB.", true);
+                return;
+            }
+            if (signupPhotoPreviewUrl) URL.revokeObjectURL(signupPhotoPreviewUrl);
+            signupPhotoPreviewUrl = URL.createObjectURL(file);
+            photoPreview.src = signupPhotoPreviewUrl;
+            photoPreview.hidden = false;
+            photoPlaceholder.hidden = true;
+            photoPickerText.textContent = file.name;
+            hideNotice(notice);
+        });
+
+        document.querySelector("#close-profile-dialog").addEventListener("click", () => profileDialog.close());
+        document.querySelector("#cancel-profile").addEventListener("click", () => profileDialog.close());
+        profileDialog.addEventListener("close", clearProfilePhotoPreview);
+        profileEmployee.addEventListener("change", () => {
+            loadProfileFields().catch((error) => {
+                profilePhotoNotice.textContent = errorMessage(error);
+            });
+        });
+        profilePhoto.addEventListener("change", () => {
+            const file = profilePhoto.files[0];
+            if (!file) return;
+            if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 5 * 1024 * 1024) {
+                profilePhoto.value = "";
+                profilePhotoNotice.textContent = "Escolhe uma imagem JPG, PNG ou WEBP até 5 MB.";
+                return;
+            }
+            if (profilePhotoPreviewUrl) URL.revokeObjectURL(profilePhotoPreviewUrl);
+            profilePhotoPreviewUrl = URL.createObjectURL(file);
+            setAvatar(profileAvatar, { first_name: profileFirstName.value, last_name: profileLastName.value }, profilePhotoPreviewUrl);
+            profilePhotoNotice.textContent = file.name;
+        });
+        profileForm.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            if (!profileForm.reportValidity()) return;
+            const saveButton = profileForm.querySelector(".save-profile");
+            saveButton.disabled = true;
+            try {
+                const profile = profileOptions.find((item) => item.id === profileEmployee.value);
+                if (!profile) throw new Error("Seleciona um perfil válido.");
+                let photoPath = profile.photo_path;
+                let uploadedPath = "";
+                const file = profilePhoto.files[0];
+                if (file) {
+                    uploadedPath = await uploadPhoto(profile.id, file);
+                    photoPath = uploadedPath;
+                }
+                const { data, error } = await supabase
+                    .from("profiles")
+                    .update({
+                        first_name: profileFirstName.value.trim(),
+                        last_name: profileLastName.value.trim(),
+                        job_title: profileJobTitle.value.trim(),
+                        photo_path: photoPath
+                    })
+                    .eq("id", profile.id)
+                    .select(profileColumns)
+                    .single();
+                if (error) {
+                    if (uploadedPath) {
+                        const { error: cleanupError } = await supabase.storage.from(photoBucket).remove([uploadedPath]);
+                        if (cleanupError) {
+                            throw new Error(errorMessage(error) + " A limpeza da fotografia também falhou: " + errorMessage(cleanupError));
+                        }
+                    }
+                    throw error;
+                }
+                if (profile.photo_path && profile.photo_path !== photoPath) {
+                    const { error: cleanupError } = await supabase.storage.from(photoBucket).remove([profile.photo_path]);
+                    if (cleanupError) {
+                        showWorkspaceMessage("Perfil atualizado, mas não foi possível remover a fotografia anterior: " + errorMessage(cleanupError), true);
+                    }
+                }
+                if (currentProfile.id === data.id) {
+                    currentProfile = data;
+                    workspaceName.textContent = fullName(data);
+                    workspaceRole.textContent = data.role === "admin"
+                        ? "Administrador · Pincelada Janota"
+                        : data.job_title || "Animador · Magia das Cores";
+                    animatorProfileName.textContent = fullName(data);
+                    animatorProfileRole.textContent = data.job_title || "Animador · Magia das Cores";
+                    await refreshWorkspacePhoto(data);
+                }
+                if (currentProfile.role === "admin") await loadAdminEvents();
+                showWorkspaceMessage("Perfil de " + fullName(data) + " atualizado.", false);
+                profileDialog.close();
+            } catch (error) {
+                profilePhotoNotice.textContent = errorMessage(error);
+            } finally {
+                saveButton.disabled = false;
+            }
+        });
+
+        document.querySelector("#event-form").addEventListener("submit", async (event) => {
+            event.preventDefault();
+            if (!eventForm.reportValidity()) return;
+            const submit = eventForm.querySelector('[type="submit"]');
+            submit.disabled = true;
+            try {
+                const { error } = await supabase.from("events").insert({
+                    animator_id: currentProfile.id,
+                    event_date: eventDateInput.value,
+                    amount: Number(eventAmountInput.value)
+                });
+                if (error) throw error;
+                await loadAnimatorEvents();
+                eventForm.reset();
+                eventForm.hidden = true;
+                eventFormToggle.setAttribute("aria-expanded", "false");
+                showWorkspaceMessage("Registo adicionado. Aguarda a confirmação do pagamento.", false);
+            } catch (error) {
+                showWorkspaceMessage(errorMessage(error), true);
+            } finally {
+                submit.disabled = false;
+            }
+        });
+
+        eventFormToggle.addEventListener("click", () => {
+            eventForm.hidden = !eventForm.hidden;
+            eventFormToggle.setAttribute("aria-expanded", String(!eventForm.hidden));
+            if (!eventForm.hidden) eventDateInput.focus();
+        });
+        animatorSearch.addEventListener("input", renderAnimatorEvents);
+        animatorFilterButtons.forEach((button) => {
+            button.addEventListener("click", () => {
+                animatorFilter = animatorFilter === button.dataset.animatorFilter
+                    ? "all"
+                    : button.dataset.animatorFilter;
+                renderAnimatorEvents();
+            });
+        });
+        adminSearch.addEventListener("input", renderAdminEvents);
+        adminFilterButtons.forEach((button) => {
+            button.addEventListener("click", () => {
+                adminFilter = adminFilter === button.dataset.adminFilter
+                    ? "all"
+                    : button.dataset.adminFilter;
+                renderAdminEvents();
+            });
+        });
+        payrollPeriod.addEventListener("change", async () => {
+            if (!payrollPeriod.value) return;
+            currentPeriod = payrollPeriod.value;
+            adminFilter = "all";
+            try {
+                await loadAdminEvents();
+            } catch (error) {
+                showWorkspaceMessage(errorMessage(error), true);
+            }
+        });
+
+        notificationToggle.addEventListener("click", () => {
+            const expanded = notificationToggle.getAttribute("aria-expanded") === "true";
+            notificationToggle.setAttribute("aria-expanded", String(!expanded));
+            notificationsPanel.hidden = expanded;
+        });
+        markNotificationsRead.addEventListener("click", async () => {
+            try {
+                const { error } = await supabase
+                    .from("notifications")
+                    .update({ read_at: new Date().toISOString() })
+                    .eq("recipient_id", currentProfile.id)
+                    .is("read_at", null);
+                if (error) throw error;
+                notifications.forEach((item) => {
+                    if (!item.read_at) item.read_at = new Date().toISOString();
+                });
+                renderNotifications();
+            } catch (error) {
+                showWorkspaceMessage(errorMessage(error), true);
+            }
+        });
+
+        menuToggle.addEventListener("click", () => {
+            const expanded = menuToggle.getAttribute("aria-expanded") === "true";
+            menuToggle.setAttribute("aria-expanded", String(!expanded));
+            adminMenu.hidden = expanded;
+        });
+        editProfilesButton.addEventListener("click", () => {
+            closeWorkspaceMenu();
+            openProfileDialog().catch((error) => showWorkspaceMessage(errorMessage(error), true));
+        });
+        document.addEventListener("click", (event) => {
+            if (!workspaceHeader.contains(event.target)) {
+                closeWorkspaceMenu();
+                closeNotifications();
+            }
+        });
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape") {
+                closeWorkspaceMenu();
+                closeNotifications();
+            }
+        });
+
+        logoutButton.addEventListener("click", async () => {
+            logoutButton.disabled = true;
+            try {
+                const { error } = await supabase.auth.signOut();
+                if (error) throw error;
+                if (notificationChannel) {
+                    await supabase.removeChannel(notificationChannel);
+                    notificationChannel = null;
+                }
+                closeWorkspaceMenu();
+                closeNotifications();
+                if (profileDialog.open) profileDialog.close();
+                currentProfile = null;
+                workspaceHeader.hidden = true;
+                adminDashboard.hidden = true;
+                animatorDashboard.hidden = true;
+                page.classList.remove("admin-mode");
+                passwordInput.value = "";
+                hideNotice(notice);
+                setAuthMode("login");
+            } catch (error) {
+                showWorkspaceMessage(errorMessage(error), true);
+            } finally {
+                logoutButton.disabled = false;
+            }
+        });
+
+        try {
+            if (supabase) {
+                const { data, error } = await supabase.auth.getSession();
+                if (error) throw error;
+                if (data.session) await routeAuthenticatedUser(data.session.user);
+            }
+        } catch (error) {
+            showNotice(notice, errorMessage(error), true);
+        }
+    </script>
+</body>
+</html>
