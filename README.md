@@ -1,4 +1,4 @@
-# Pincelada Janota — Pagamentos
+# Pincelada Janota Lda — Pagamentos
 
 App estática mobile-first para GitHub Pages, com autenticação, dados e notificações no Supabase.
 

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#64b6bf">
-    <title>Pincelada Janota — Gestão de pagamentos</title>
+    <title>Pincelada Janota Lda — Gestão de pagamentos</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -604,38 +604,38 @@
 </head>
 <body>
     <main class="page">
-        <aside class="story" aria-label="Sobre a Pincelada Janota">
-            <a class="brand" href="#" aria-label="Pincelada Janota - início">
+        <aside class="story" aria-label="Sobre a Pincelada Janota Lda">
+            <a class="brand" href="#" aria-label="Pincelada Janota Lda - início">
                 <span class="brand-mark" aria-hidden="true">PJ</span>
-                <span class="brand-name">Pincelada Janota<small>Empresa-mãe da Magia das Cores</small></span>
+                <span class="brand-name">Pincelada Janota Lda<small>Empresa-mãe de eventos</small></span>
             </a>
 
             <div class="story-content">
-                <p class="eyebrow">Gestão interna · Pincelada Janota</p>
+                <p class="eyebrow">Gestão interna · Pincelada Janota Lda</p>
                 <h1>Organizar pagamentos.<br><span>Criar magia.</span></h1>
-                <p class="story-copy">A área interna da Pincelada Janota, empresa-mãe da Magia das Cores. Salários e pagamentos da equipa, reunidos num só lugar.</p>
+                <p class="story-copy">A Pincelada Janota Lda é a empresa-mãe da Magia das Cores, Animação Garantida e estampagens.pt. Salários e pagamentos da equipa, reunidos num só lugar.</p>
 
-                <div class="story-art" aria-label="Pincelada Janota e Magia das Cores">
+                <div class="story-art" aria-label="Pincelada Janota Lda">
                     <span class="story-art-mark" aria-hidden="true">PJ</span>
-                    <span class="story-art-copy">Mais cor em cada dia<small>Magia das Cores · Pincelada Janota</small></span>
+                    <span class="story-art-copy">A cada dia mais eventos<small>Magia das Cores · Animação Garantida · estampagens.pt</small></span>
                 </div>
             </div>
 
             <footer class="story-footer">
-                <span>© 2026 Pincelada Janota</span>
+                <span>© 2026 Pincelada Janota Lda</span>
                 <a href="mailto:festas.magiadascores@gmail.com">Precisa de ajuda?</a>
             </footer>
         </aside>
 
         <section class="auth-side" aria-labelledby="auth-title">
             <div class="auth-box">
-                <a class="brand mobile-brand" href="#" aria-label="Pincelada Janota - início">
+                <a class="brand mobile-brand" href="#" aria-label="Pincelada Janota Lda - início">
                     <span class="brand-mark" aria-hidden="true">PJ</span>
-                    <span class="brand-name">Pincelada Janota<small>Empresa-mãe da Magia das Cores</small></span>
+                    <span class="brand-name">Pincelada Janota Lda<small>Empresa-mãe de eventos</small></span>
                 </a>
 
                 <h2 class="auth-heading" id="auth-title">Bem-vindo de volta</h2>
-                <p class="auth-subtitle" id="auth-subtitle">Entre na sua conta para gerir os pagamentos da Pincelada Janota.</p>
+                <p class="auth-subtitle" id="auth-subtitle">Entre na sua conta para gerir os pagamentos da Pincelada Janota Lda.</p>
 
                 <div class="tabs" role="tablist" aria-label="Acesso à conta">
                     <button class="tab" id="login-tab" type="button" role="tab" aria-selected="true" aria-controls="auth-form" data-mode="login">Iniciar sessão</button>
@@ -710,9 +710,9 @@
         </section>
 
         <header class="dashboard-header" id="workspace-header" hidden>
-            <a class="brand dashboard-brand" href="#" aria-label="Pincelada Janota - início">
+            <a class="brand dashboard-brand" href="#" aria-label="Pincelada Janota Lda - início">
                 <span class="brand-mark" aria-hidden="true">PJ</span>
-                <span class="brand-name">Pincelada Janota<small>Empresa-mãe da Magia das Cores</small></span>
+                <span class="brand-name">Pincelada Janota Lda<small>Empresa-mãe de eventos</small></span>
             </a>
             <div class="dashboard-actions" id="dashboard-actions">
                 <div class="dashboard-user">
@@ -751,7 +751,7 @@
             <div class="dashboard-main">
                 <div class="dashboard-title-row">
                     <div>
-                        <p class="dashboard-kicker">Pincelada Janota · Magia das Cores</p>
+                        <p class="dashboard-kicker">Pincelada Janota Lda · Magia das Cores</p>
                         <h1 id="admin-title">Pagamentos dos animadores</h1>
                         <p class="dashboard-description">Acompanha os eventos realizados e confirma os pagamentos.</p>
                     </div>
@@ -763,7 +763,7 @@
                 </div>
 
                 <div class="summary-grid" aria-live="polite">
-                    <article class="summary-card"><span>Total de eventos</span><strong id="admin-total-amount">€ 0,00</strong></article>
+                    <article class="summary-card"><span>Total de registos</span><strong id="admin-total-count">0 registos</strong></article>
                     <article class="summary-card"><span>Já pago</span><strong id="admin-paid-amount">€ 0,00</strong></article>
                     <article class="summary-card pending"><span>Total pendente para pagar</span><strong id="admin-pending-amount">€ 0,00</strong></article>
                 </div>
@@ -1139,7 +1139,7 @@
             const avatarUrl = await signedPhotoUrl(profile);
             workspaceName.textContent = fullName(profile) || profile.email;
             workspaceRole.textContent = profile.role === "admin"
-                ? "Administrador · Pincelada Janota"
+                ? "Administrador · Pincelada Janota Lda"
                 : profile.job_title || "Animador · Magia das Cores";
             setAvatar(workspaceAvatar, profile, avatarUrl);
             notificationToggle.hidden = profile.role !== "animator";
@@ -1215,14 +1215,16 @@
         }
 
         function renderAdminEvents() {
-            const total = adminEvents.reduce((sum, item) => sum + Number(item.amount), 0);
             const paidEvents = adminEvents.filter((item) => item.status === "paid");
+            const pendingEvents = adminEvents.filter((item) => item.status === "pending");
             const paid = paidEvents.reduce((sum, item) => sum + Number(item.amount), 0);
-            document.querySelector("#admin-total-amount").textContent = currency.format(total);
+            const pending = pendingEvents.reduce((sum, item) => sum + Number(item.amount), 0);
+            document.querySelector("#admin-total-count").textContent = adminEvents.length
+                + (adminEvents.length === 1 ? " registo" : " registos");
             document.querySelector("#admin-paid-amount").textContent = currency.format(paid);
-            document.querySelector("#admin-pending-amount").textContent = currency.format(total - paid);
+            document.querySelector("#admin-pending-amount").textContent = currency.format(pending);
             document.querySelector("#admin-paid-count").textContent = String(paidEvents.length);
-            document.querySelector("#admin-pending-count").textContent = String(adminEvents.length - paidEvents.length);
+            document.querySelector("#admin-pending-count").textContent = String(pendingEvents.length);
             adminFilterButtons.forEach((button) => {
                 button.setAttribute("aria-pressed", String(button.dataset.adminFilter === adminFilter));
             });
@@ -1581,7 +1583,7 @@
                 ? "Regista-te para aceder à tua área de animador."
                 : isRecovery
                     ? "Escolhe uma nova palavra-passe para a tua conta."
-                    : "Entra para gerir os pagamentos da Pincelada Janota.";
+                    : "Entra para gerir os pagamentos da Pincelada Janota Lda.";
             passwordInput.autocomplete = isRegister || isRecovery ? "new-password" : "current-password";
             passwordInput.placeholder = "Mínimo de 6 caracteres";
             submitButton.textContent = isRegister
@@ -1801,7 +1803,7 @@
                     currentProfile = data;
                     workspaceName.textContent = fullName(data);
                     workspaceRole.textContent = data.role === "admin"
-                        ? "Administrador · Pincelada Janota"
+                        ? "Administrador · Pincelada Janota Lda"
                         : data.job_title || "Animador · Magia das Cores";
                     animatorProfileName.textContent = fullName(data);
                     animatorProfileRole.textContent = data.job_title || "Animador · Magia das Cores";
