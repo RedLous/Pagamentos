@@ -249,6 +249,7 @@
         .field { display: grid; gap: 8px; }
         .field label { font-size: 12px; font-weight: 620; }
         .field-label { font-size: 12px; font-weight: 620; }
+        .field small { color: var(--muted); font-size: 10px; line-height: 1.4; }
 
         .field input {
             width: 100%;
@@ -355,7 +356,6 @@
         }
 
         .secure-note svg { flex: 0 0 auto; }
-        .admin-access-note { margin: 10px 0 0; color: var(--muted); font-size: 10px; line-height: 1.5; text-align: center; }
         .backend-setup-note { margin: 14px 0 0; padding: 11px 13px; border: 1px solid rgba(216,31,39,.2); border-radius: 13px; background: #fff0f2; color: #a8202b; font-size: 11px; line-height: 1.5; }
 
         .notice {
@@ -483,12 +483,15 @@
         .status-filter[data-filter="unpaid"][aria-pressed="true"] { border-color: var(--red); background: var(--red); }
         .mark-paid-button { min-height: 34px; padding: 0 12px; border: 1px solid var(--blue); border-radius: 999px; background: #eaf9fc; color: #2b737a; font-size: 10px; font-weight: 800; white-space: nowrap; }
         .mark-paid-button:hover { background: var(--blue); color: #fff; }
+        .edit-event-button { min-height: 34px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); font-size: 10px; font-weight: 800; }
+        .edit-event-button:hover { border-color: var(--blue); color: #2b737a; }
         button:disabled { cursor: wait; opacity: .65; }
 
         .table-scroll { overflow-x: auto; }
-        .employee-table { width: 100%; border-collapse: collapse; text-align: left; }
+        .employee-table { width: 100%; min-width: 760px; border-collapse: collapse; text-align: left; }
         .employee-table th { padding: 12px 20px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: #fff8f4; color: var(--muted); font-size: 10px; font-weight: 600; }
         .employee-table td { padding: 13px 20px; border-bottom: 1px solid rgba(242,224,213,.55); font-size: 12px; white-space: nowrap; }
+        .event-feedback-cell { max-width: 260px; overflow-wrap: anywhere; color: var(--muted); white-space: normal !important; }
         .employee-table tbody tr:last-child td { border-bottom: 0; }
         .employee-identity { display: flex; align-items: center; gap: 10px; }
         .employee-avatar { display: grid; width: 38px; height: 38px; flex: 0 0 auto; place-items: center; overflow: hidden; border-radius: 14px; background: #eaf9fc; color: #2b8a92; font-family: "Baloo 2", sans-serif; font-size: 12px; font-weight: 800; }
@@ -536,11 +539,15 @@
         .animator-filters .status-filter[data-animator-filter="paid"][aria-pressed="true"] { border-color: #db82ad; background: #db82ad; }
         .status-filter.register-toggle { border-color: var(--red); background: var(--red); color: #fff; }
         .status-filter.register-toggle:hover { background: #b51c25; }
-        .event-form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; align-items: end; gap: 12px; padding: 16px 20px; border-top: 1px solid var(--line); background: linear-gradient(100deg, #f3fbfc, #fff5f7); }
+        .event-form { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; gap: 12px; padding: 16px 20px; border-top: 1px solid var(--line); background: linear-gradient(100deg, #f3fbfc, #fff5f7); }
         .event-form label { display: grid; gap: 6px; color: var(--ink); font-size: 10px; font-weight: 800; }
-        .event-form input { width: 100%; min-height: 42px; padding: 0 12px; border: 1px solid var(--line); border-radius: 13px; outline: 0; background: var(--paper); color: var(--ink); font: inherit; font-size: 12px; }
-        .event-form input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(100,182,191,.16); }
-        .event-form .submit { min-width: 150px; min-height: 42px; margin: 0; padding: 0 16px; font-size: 11px; }
+        .event-form input, .event-form textarea { width: 100%; min-height: 42px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 13px; outline: 0; background: var(--paper); color: var(--ink); font: inherit; font-size: 12px; }
+        .event-form textarea { min-height: 82px; resize: vertical; }
+        .event-form input:focus, .event-form textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(100,182,191,.16); }
+        .event-feedback-field, .event-form-actions { grid-column: 1 / -1; }
+        .event-form-actions { display: flex; justify-content: flex-end; gap: 10px; }
+        .event-form-actions button { min-height: 42px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); font-size: 11px; font-weight: 800; }
+        .event-form-actions .submit { width: auto; min-width: 160px; min-height: 42px; margin: 0; padding: 0 16px; font-size: 11px; }
         .animator-empty-cell { padding: 28px 20px; color: var(--muted); font-size: 12px; text-align: center; }
 
         @media (max-width: 900px) {
@@ -553,7 +560,6 @@
             .search-field { flex: 1; }
             .animator-welcome { align-items: flex-start; flex-direction: column; }
             .event-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-            .event-form .submit { grid-column: 1 / -1; }
         }
 
         @media (max-width: 700px) {
@@ -576,14 +582,15 @@
             .search-field { width: 100%; }
             .status-filters { width: 100%; }
             .status-filter { flex: 1; }
-            .employee-table { min-width: 540px; }
+            .employee-table { min-width: 760px; }
             .employee-table th, .employee-table td { padding-right: 12px; padding-left: 12px; }
             .dashboard-header { align-items: stretch; flex-direction: column; gap: 12px; padding: 14px 16px; }
             .dashboard-actions { width: 100%; justify-content: space-between; }
             .dashboard-user { gap: 7px; }
             .notifications-panel { right: 0; }
             .event-form { grid-template-columns: 1fr; padding: 14px 16px; }
-            .event-form .submit { grid-column: auto; width: 100%; }
+            .event-form-actions { align-items: stretch; flex-direction: column-reverse; }
+            .event-form-actions button { width: 100%; }
             .profile-dialog { max-height: 90dvh; }
             .profile-form-actions { position: sticky; bottom: -1px; margin: 0 -2px -2px; padding: 12px 0 2px; background: var(--paper); }
         }
@@ -645,6 +652,12 @@
                             <input id="last-name" name="last_name" type="text" autocomplete="family-name" placeholder="O seu último nome" disabled>
                         </div>
 
+                        <div class="field" id="username-field" hidden>
+                            <label for="username">Nome de utilizador</label>
+                            <input id="username" name="username" type="text" autocomplete="username" minlength="3" maxlength="50" pattern="[a-zA-Z0-9._\-]+" placeholder="ex.: ana.silva" disabled>
+                            <small>Único; 3 a 50 caracteres: letras sem acentos, números, ponto, hífen ou underscore.</small>
+                        </div>
+
                         <div class="field" id="photo-field" hidden>
                             <span class="field-label">Fotografia de perfil (opcional)</span>
                             <label class="photo-picker" for="photo">
@@ -664,13 +677,13 @@
                         </div>
 
                         <div class="field">
-                            <label id="email-label" for="email">Email</label>
-                            <input id="email" name="email" type="email" autocomplete="email" placeholder="nome@empresa.pt" required>
+                            <label id="email-label" for="email">Email ou nome de utilizador</label>
+                            <input id="email" name="email" type="text" autocomplete="username" placeholder="Email ou nome de utilizador" required>
                         </div>
 
                         <div class="field">
                             <label id="password-label" for="password">Palavra-passe</label>
-                            <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Mínimo de 6 caracteres" minlength="6" required>
+                            <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Mínimo de 6 caracteres" minlength="6" maxlength="128" required>
                         </div>
 
                         <div class="form-options" id="login-options">
@@ -690,7 +703,6 @@
                     </svg>
                     Acesso seguro com autenticação da conta
                 </p>
-                <p class="admin-access-note">Administradores entram pelo mesmo formulário; a função é atribuída em segurança no Supabase.</p>
                 <p class="backend-setup-note" id="backend-setup-note" hidden>Para ativar a app, configure o URL e a chave pública (anon) do projeto Supabase.</p>
             </div>
         </section>
@@ -751,7 +763,7 @@
                 <div class="summary-grid" aria-live="polite">
                     <article class="summary-card"><span>Total de eventos</span><strong id="admin-total-amount">€ 0,00</strong></article>
                     <article class="summary-card"><span>Já pago</span><strong id="admin-paid-amount">€ 0,00</strong></article>
-                    <article class="summary-card pending"><span>Por pagar</span><strong id="admin-pending-amount">€ 0,00</strong></article>
+                    <article class="summary-card pending"><span>Total pendente para pagar</span><strong id="admin-pending-amount">€ 0,00</strong></article>
                 </div>
 
                 <section class="employee-panel" aria-labelledby="admin-events-title">
@@ -776,7 +788,7 @@
                     </div>
                     <div class="table-scroll">
                         <table class="employee-table">
-                            <thead><tr><th scope="col">Animador</th><th scope="col">Data</th><th scope="col">Valor</th><th scope="col">Estado</th><th scope="col">Ação</th></tr></thead>
+                            <thead><tr><th scope="col">Animador</th><th scope="col">Evento</th><th scope="col">Feedback</th><th scope="col">Data</th><th scope="col">Valor</th><th scope="col">Estado</th><th scope="col">Ação</th></tr></thead>
                             <tbody id="admin-event-list"></tbody>
                         </table>
                         <p class="empty-results" id="admin-empty" hidden>Não há eventos neste período.</p>
@@ -823,14 +835,20 @@
                     </div>
 
                     <form class="event-form" id="event-form" hidden>
+                        <input id="event-id" type="hidden">
+                        <label for="event-name">Nome do evento<input id="event-name" name="event_name" type="text" maxlength="120" required></label>
                         <label for="event-date">Data do evento<input id="event-date" name="event_date" type="date" required></label>
                         <label for="event-amount">Valor do evento (€)<input id="event-amount" name="amount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0,00" required></label>
-                        <button class="submit" type="submit">Adicionar registo</button>
+                        <label class="event-feedback-field" for="event-feedback">Feedback sobre o evento (opcional)<textarea id="event-feedback" name="feedback" rows="3" maxlength="2000" placeholder="Partilha algum comentário sobre o evento"></textarea></label>
+                        <div class="event-form-actions">
+                            <button id="cancel-event-edit" type="button" hidden>Cancelar edição</button>
+                            <button class="submit" type="submit">Adicionar registo</button>
+                        </div>
                     </form>
 
                     <div class="table-scroll">
                         <table class="employee-table">
-                            <thead><tr><th scope="col">Data</th><th scope="col">Valor</th><th scope="col">Estado</th></tr></thead>
+                            <thead><tr><th scope="col">Evento</th><th scope="col">Data</th><th scope="col">Feedback</th><th scope="col">Valor</th><th scope="col">Estado</th><th scope="col">Ação</th></tr></thead>
                             <tbody id="animator-event-list"></tbody>
                         </table>
                         <p class="empty-results" id="animator-empty" hidden>Não tens registos para este filtro.</p>
@@ -861,6 +879,9 @@
                 <label for="profile-last-name">Último nome
                     <input id="profile-last-name" type="text" autocomplete="family-name" required>
                 </label>
+                <label for="profile-username">Nome de utilizador
+                    <input id="profile-username" type="text" autocomplete="username" minlength="3" maxlength="50" pattern="[a-zA-Z0-9._\-]+" required>
+                </label>
                 <label for="profile-job-title">Função
                     <input id="profile-job-title" type="text">
                 </label>
@@ -885,11 +906,12 @@
     <script type="module">
         import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
-        const SUPABASE_URL = "https://YOUR_PROJECT_ID.supabase.co";
-        const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+        const SUPABASE_URL = "https://yyhnelpuokqlwstaktky.supabase.co";
+        const SUPABASE_ANON_KEY = "sb_publishable_O78_8rDRXIgJ6e9VWc-5qA_EEyS9YXt";
+        const PUBLISHED_APP_URL = "https://redlous.github.io/PagamentosMDC/";
         const isBackendConfigured = !SUPABASE_URL.includes("YOUR_") && !SUPABASE_ANON_KEY.includes("YOUR_");
         const supabase = isBackendConfigured ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
-        const profileColumns = "id,first_name,last_name,email,job_title,photo_path,role";
+        const profileColumns = "id,first_name,last_name,username,email,job_title,photo_path,role";
         const photoBucket = "animator-photos";
         const currency = new Intl.NumberFormat("pt-PT", { style: "currency", currency: "EUR" });
 
@@ -900,6 +922,8 @@
         const firstNameInput = document.querySelector("#first-name");
         const lastNameField = document.querySelector("#last-name-field");
         const lastNameInput = document.querySelector("#last-name");
+        const usernameField = document.querySelector("#username-field");
+        const usernameInput = document.querySelector("#username");
         const photoField = document.querySelector("#photo-field");
         const photoInput = document.querySelector("#photo");
         const photoPreview = document.querySelector("#photo-preview");
@@ -947,9 +971,14 @@
         const animatorEmpty = document.querySelector("#animator-empty");
         const animatorFilterButtons = document.querySelectorAll("[data-animator-filter]");
         const eventForm = document.querySelector("#event-form");
+        const eventIdInput = document.querySelector("#event-id");
+        const eventNameInput = document.querySelector("#event-name");
         const eventDateInput = document.querySelector("#event-date");
         const eventAmountInput = document.querySelector("#event-amount");
+        const eventFeedbackInput = document.querySelector("#event-feedback");
         const eventFormToggle = document.querySelector("#toggle-event-form");
+        const cancelEventEditButton = document.querySelector("#cancel-event-edit");
+        const eventFormSubmitButton = eventForm.querySelector('[type="submit"]');
         const animatorProfileName = document.querySelector("#animator-profile-name");
         const animatorProfileRole = document.querySelector("#animator-profile-role");
         const animatorProfilePhoto = document.querySelector("#animator-profile-photo");
@@ -960,6 +989,7 @@
         const profileEmployee = document.querySelector("#profile-employee");
         const profileFirstName = document.querySelector("#profile-first-name");
         const profileLastName = document.querySelector("#profile-last-name");
+        const profileUsername = document.querySelector("#profile-username");
         const profileJobTitle = document.querySelector("#profile-job-title");
         const profilePhoto = document.querySelector("#profile-photo");
         const profileAvatar = document.querySelector("#profile-avatar");
@@ -978,6 +1008,8 @@
         let notificationChannel = null;
         let notifications = [];
         let notificationTimer = 0;
+        let emailConfirmationPending =
+            new URLSearchParams(window.location.search).get("email-confirmed") === "1";
 
         backendSetupNote.hidden = isBackendConfigured;
 
@@ -1004,6 +1036,29 @@
             if (supabase) return true;
             showNotice(notice, "Configura o URL e a chave anon do Supabase no início do módulo JavaScript.", true);
             return false;
+        }
+
+        function appRedirectBaseUrl() {
+            if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+                return window.location.origin + window.location.pathname;
+            }
+            return PUBLISHED_APP_URL;
+        }
+
+        function emailConfirmationRedirectUrl() {
+            const redirectUrl = new URL(appRedirectBaseUrl());
+            redirectUrl.search = "";
+            redirectUrl.hash = "";
+            redirectUrl.searchParams.set("email-confirmed", "1");
+            return redirectUrl.toString();
+        }
+
+        function clearEmailConfirmationMarker() {
+            if (!emailConfirmationPending) return;
+            const currentUrl = new URL(window.location.href);
+            currentUrl.searchParams.delete("email-confirmed");
+            window.history.replaceState({}, "", currentUrl.toString());
+            emailConfirmationPending = false;
         }
 
         function normalizeSearch(value) {
@@ -1146,11 +1201,11 @@
             const endDate = new Date(Date.UTC(year, month, 1)).toISOString().slice(0, 10);
             const { data, error } = await supabase
                 .from("events")
-                .select("id,animator_id,event_date,amount,status,animator:profiles!events_animator_id_fkey(id,first_name,last_name,photo_path,job_title)")
+                .select("id,animator_id,event_name,feedback,event_date,amount,status,animator:profiles!events_animator_id_fkey(id,first_name,last_name,photo_path,job_title)")
                 .gte("event_date", currentPeriod + "-01")
                 .lt("event_date", endDate)
-                .order("event_date", { ascending: false })
-                .order("created_at", { ascending: false });
+                .order("event_date", { ascending: true })
+                .order("created_at", { ascending: true });
             if (error) throw error;
             adminEvents = data;
             document.querySelector("#period-label").textContent = formatPeriod(currentPeriod);
@@ -1173,7 +1228,7 @@
             const query = normalizeSearch(adminSearch.value.trim());
             const visibleEvents = adminEvents.filter((item) => {
                 const name = item.animator ? fullName(item.animator) : "";
-                const matchesSearch = normalizeSearch(name + " " + item.event_date).includes(query);
+                const matchesSearch = normalizeSearch(name + " " + item.event_name + " " + item.event_date).includes(query);
                 const matchesFilter = adminFilter === "all"
                     || (adminFilter === "paid" ? item.status === "paid" : item.status === "pending");
                 return matchesSearch && matchesFilter;
@@ -1186,6 +1241,11 @@
                 const animatorCell = document.createElement("td");
                 const animator = item.animator ? fullName(item.animator) : "Perfil indisponível";
                 animatorCell.textContent = animator;
+                const eventCell = document.createElement("td");
+                eventCell.textContent = item.event_name;
+                const feedbackCell = document.createElement("td");
+                feedbackCell.className = "event-feedback-cell";
+                feedbackCell.textContent = item.feedback || "—";
                 const dateCell = document.createElement("td");
                 dateCell.textContent = formatDate(item.event_date);
                 const amountCell = document.createElement("td");
@@ -1209,7 +1269,7 @@
                     actionCell.textContent = "—";
                 }
 
-                row.append(animatorCell, dateCell, amountCell, statusCell, actionCell);
+                row.append(animatorCell, eventCell, feedbackCell, dateCell, amountCell, statusCell, actionCell);
                 adminEventList.append(row);
             });
 
@@ -1247,7 +1307,7 @@
         async function loadAnimatorEvents() {
             const { data, error } = await supabase
                 .from("events")
-                .select("id,event_date,amount,status,created_at")
+                .select("id,event_name,feedback,event_date,amount,status,created_at")
                 .eq("animator_id", currentProfile.id)
                 .order("event_date", { ascending: false })
                 .order("created_at", { ascending: false });
@@ -1259,7 +1319,7 @@
         function renderAnimatorEvents() {
             const query = normalizeSearch(animatorSearch.value.trim());
             const visibleEvents = animatorEvents.filter((item) => {
-                const matchesSearch = normalizeSearch(formatDate(item.event_date) + " " + item.amount).includes(query);
+                const matchesSearch = normalizeSearch(item.event_name + " " + formatDate(item.event_date) + " " + (item.feedback || "") + " " + item.amount).includes(query);
                 const matchesFilter = animatorFilter === "all" || item.status === animatorFilter;
                 return matchesSearch && matchesFilter;
             });
@@ -1268,8 +1328,13 @@
 
             visibleEvents.forEach((item) => {
                 const row = document.createElement("tr");
+                const eventCell = document.createElement("td");
+                eventCell.textContent = item.event_name;
                 const dateCell = document.createElement("td");
                 dateCell.textContent = formatDate(item.event_date);
+                const feedbackCell = document.createElement("td");
+                feedbackCell.className = "event-feedback-cell";
+                feedbackCell.textContent = item.feedback || "—";
                 const amountCell = document.createElement("td");
                 amountCell.textContent = currency.format(Number(item.amount));
                 const statusCell = document.createElement("td");
@@ -1277,7 +1342,19 @@
                 status.className = item.status === "paid" ? "payment-status" : "payment-status unpaid";
                 status.textContent = item.status === "paid" ? "Pago" : "Por pagar";
                 statusCell.append(status);
-                row.append(dateCell, amountCell, statusCell);
+                const actionCell = document.createElement("td");
+                if (item.status === "pending") {
+                    const button = document.createElement("button");
+                    button.className = "edit-event-button";
+                    button.type = "button";
+                    button.textContent = "Editar";
+                    button.setAttribute("aria-label", "Editar registo do evento " + item.event_name);
+                    button.addEventListener("click", () => editEvent(item));
+                    actionCell.append(button);
+                } else {
+                    actionCell.textContent = "—";
+                }
+                row.append(eventCell, dateCell, feedbackCell, amountCell, statusCell, actionCell);
                 animatorEventList.append(row);
             });
 
@@ -1416,6 +1493,7 @@
             if (!profile) throw new Error("Seleciona um perfil válido.");
             profileFirstName.value = profile.first_name;
             profileLastName.value = profile.last_name;
+            profileUsername.value = profile.username;
             profileJobTitle.value = profile.job_title || "";
             await loadProfilePhoto(profile);
         }
@@ -1438,7 +1516,7 @@
             profileOptions.forEach((profile) => {
                 const option = document.createElement("option");
                 option.value = profile.id;
-                option.textContent = fullName(profile);
+                option.textContent = fullName(profile) + " (@" + profile.username + ")";
                 profileEmployee.append(option);
             });
             profileEmployeeLabel.hidden = currentProfile.role !== "admin";
@@ -1469,6 +1547,9 @@
             lastNameField.hidden = !isRegister;
             lastNameInput.disabled = !isRegister;
             lastNameInput.required = isRegister;
+            usernameField.hidden = !isRegister;
+            usernameInput.disabled = !isRegister;
+            usernameInput.required = isRegister;
             photoField.hidden = !isRegister;
             photoInput.disabled = !isRegister;
             tabList.hidden = isRecovery;
@@ -1476,6 +1557,10 @@
             emailInput.disabled = isRecovery;
             emailInput.required = !isRecovery;
             loginOptions.hidden = isRegister || isRecovery;
+            emailInput.type = isRegister ? "email" : "text";
+            emailInput.autocomplete = isRegister ? "email" : "username";
+            emailInput.placeholder = isRegister ? "nome@empresa.pt" : "Email ou nome de utilizador";
+            document.querySelector("#email-label").textContent = isRegister ? "Email" : "Email ou nome de utilizador";
             title.textContent = isRegister
                 ? "Cria a tua conta"
                 : isRecovery
@@ -1508,9 +1593,11 @@
                 email: emailInput.value.trim(),
                 password: passwordInput.value,
                 options: {
+                    emailRedirectTo: emailConfirmationRedirectUrl(),
                     data: {
                         first_name: firstNameInput.value.trim(),
-                        last_name: lastNameInput.value.trim()
+                        last_name: lastNameInput.value.trim(),
+                        username: usernameInput.value.trim().toLowerCase()
                     }
                 }
             });
@@ -1518,7 +1605,7 @@
             if (!data.user) throw new Error("A conta não foi criada. Tenta novamente.");
 
             if (!data.session) {
-                showNotice(notice, "Conta criada. Confirma o email e inicia sessão; depois podes adicionar a fotografia no teu perfil.", false);
+                showNotice(notice, "Enviámos um email de validação. Ao confirmares, regressarás à app para iniciar sessão.", false);
                 return;
             }
 
@@ -1536,13 +1623,41 @@
         }
 
         async function signIn() {
-            const { data, error } = await supabase.auth.signInWithPassword({
-                email: emailInput.value.trim(),
-                password: passwordInput.value
+            const identifier = emailInput.value.trim();
+            if (identifier.includes("@")) {
+                const { data, error } = await supabase.auth.signInWithPassword({
+                    email: identifier,
+                    password: passwordInput.value
+                });
+                if (error) throw error;
+                if (!data.user) throw new Error("Não foi possível iniciar sessão.");
+                await routeAuthenticatedUser(data.user);
+                return;
+            }
+
+            const { data, error } = await supabase.functions.invoke("username-login", {
+                body: {
+                    username: identifier.toLowerCase(),
+                    password: passwordInput.value
+                }
             });
-            if (error) throw error;
-            if (!data.user) throw new Error("Não foi possível iniciar sessão.");
-            await routeAuthenticatedUser(data.user);
+            if (error) {
+                if (error.context instanceof Response && error.context.status === 401) {
+                    throw new Error("Nome de utilizador ou palavra-passe inválidos.");
+                }
+                throw new Error("O login por nome não está disponível. Confirma se a função username-login foi publicada no Supabase.");
+            }
+            if (!data || !data.access_token || !data.refresh_token) {
+                throw new Error("O Supabase devolveu uma sessão inválida.");
+            }
+
+            const { data: sessionData, error: sessionError } = await supabase.auth.setSession({
+                access_token: data.access_token,
+                refresh_token: data.refresh_token
+            });
+            if (sessionError) throw sessionError;
+            if (!sessionData.user) throw new Error("Não foi possível iniciar sessão.");
+            await routeAuthenticatedUser(sessionData.user);
         }
 
         async function saveRecoveredPassword() {
@@ -1555,12 +1670,13 @@
 
         async function resetPassword() {
             if (!requireBackend()) return;
-            if (!emailInput.value.trim() || !emailInput.checkValidity()) {
-                emailInput.reportValidity();
+            const email = emailInput.value.trim();
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                showNotice(notice, "Introduz o teu email para receberes o link de recuperação.", true);
                 return;
             }
-            const { error } = await supabase.auth.resetPasswordForEmail(emailInput.value.trim(), {
-                redirectTo: window.location.origin + window.location.pathname
+            const { error } = await supabase.auth.resetPasswordForEmail(email, {
+                redirectTo: appRedirectBaseUrl()
             });
             if (error) throw error;
             showNotice(notice, "Se existir uma conta para este email, receberás uma mensagem para redefinir a palavra-passe.", false);
@@ -1648,6 +1764,7 @@
                     .update({
                         first_name: profileFirstName.value.trim(),
                         last_name: profileLastName.value.trim(),
+                        username: profileUsername.value.trim().toLowerCase(),
                         job_title: profileJobTitle.value.trim(),
                         photo_path: photoPath
                     })
@@ -1689,35 +1806,94 @@
             }
         });
 
-        document.querySelector("#event-form").addEventListener("submit", async (event) => {
+        function clearEventForm() {
+            eventForm.reset();
+            eventIdInput.value = "";
+            eventFormSubmitButton.textContent = "Adicionar registo";
+            cancelEventEditButton.hidden = true;
+            eventFormToggle.disabled = false;
+        }
+
+        function closeEventForm() {
+            clearEventForm();
+            eventForm.hidden = true;
+            eventFormToggle.setAttribute("aria-expanded", "false");
+        }
+
+        function editEvent(item) {
+            eventIdInput.value = String(item.id);
+            eventNameInput.value = item.event_name;
+            eventDateInput.value = item.event_date;
+            eventAmountInput.value = String(item.amount);
+            eventFeedbackInput.value = item.feedback || "";
+            eventFormSubmitButton.textContent = "Guardar alterações";
+            cancelEventEditButton.hidden = false;
+            eventFormToggle.disabled = true;
+            eventForm.hidden = false;
+            eventFormToggle.setAttribute("aria-expanded", "true");
+            eventNameInput.focus();
+        }
+
+        eventForm.addEventListener("submit", async (event) => {
             event.preventDefault();
             if (!eventForm.reportValidity()) return;
-            const submit = eventForm.querySelector('[type="submit"]');
-            submit.disabled = true;
+            if (!eventNameInput.value.trim()) {
+                eventNameInput.setCustomValidity("Indica o nome do evento.");
+                eventNameInput.reportValidity();
+                eventNameInput.setCustomValidity("");
+                return;
+            }
+            const isEditing = Boolean(eventIdInput.value);
+            eventFormSubmitButton.disabled = true;
             try {
-                const { error } = await supabase.from("events").insert({
-                    animator_id: currentProfile.id,
+                const eventDetails = {
+                    event_name: eventNameInput.value.trim(),
                     event_date: eventDateInput.value,
-                    amount: Number(eventAmountInput.value)
-                });
-                if (error) throw error;
+                    amount: Number(eventAmountInput.value),
+                    feedback: eventFeedbackInput.value.trim() || null
+                };
+                if (isEditing) {
+                    const { data, error } = await supabase
+                        .from("events")
+                        .update(eventDetails)
+                        .eq("id", eventIdInput.value)
+                        .eq("animator_id", currentProfile.id)
+                        .eq("status", "pending")
+                        .select("id")
+                        .maybeSingle();
+                    if (error) throw error;
+                    if (!data) throw new Error("Este evento já foi pago ou já não pode ser editado.");
+                } else {
+                    const { error } = await supabase.from("events").insert({
+                        ...eventDetails,
+                        animator_id: currentProfile.id
+                    });
+                    if (error) throw error;
+                }
                 await loadAnimatorEvents();
-                eventForm.reset();
-                eventForm.hidden = true;
-                eventFormToggle.setAttribute("aria-expanded", "false");
-                showWorkspaceMessage("Registo adicionado. Aguarda a confirmação do pagamento.", false);
+                closeEventForm();
+                showWorkspaceMessage(
+                    isEditing ? "Registo atualizado." : "Registo adicionado. Aguarda a confirmação do pagamento.",
+                    false
+                );
             } catch (error) {
                 showWorkspaceMessage(errorMessage(error), true);
             } finally {
-                submit.disabled = false;
+                eventFormSubmitButton.disabled = false;
             }
         });
 
         eventFormToggle.addEventListener("click", () => {
-            eventForm.hidden = !eventForm.hidden;
-            eventFormToggle.setAttribute("aria-expanded", String(!eventForm.hidden));
-            if (!eventForm.hidden) eventDateInput.focus();
+            if (eventForm.hidden) {
+                clearEventForm();
+                eventForm.hidden = false;
+                eventFormToggle.setAttribute("aria-expanded", "true");
+                eventNameInput.focus();
+            } else {
+                closeEventForm();
+            }
         });
+        cancelEventEditButton.addEventListener("click", closeEventForm);
         animatorSearch.addEventListener("input", renderAnimatorEvents);
         animatorFilterButtons.forEach((button) => {
             button.addEventListener("click", () => {
@@ -1822,7 +1998,16 @@
             if (supabase) {
                 const { data, error } = await supabase.auth.getSession();
                 if (error) throw error;
-                if (data.session) await routeAuthenticatedUser(data.session.user);
+                if (data.session) {
+                    await routeAuthenticatedUser(data.session.user);
+                    if (emailConfirmationPending) {
+                        showWorkspaceMessage("Email validado com sucesso. Já podes continuar na app.", false);
+                        clearEmailConfirmationMarker();
+                    }
+                } else if (emailConfirmationPending) {
+                    showNotice(notice, "Email validado com sucesso. Já podes regressar à app e iniciar sessão.", false);
+                    clearEmailConfirmationMarker();
+                }
             }
         } catch (error) {
             showNotice(notice, errorMessage(error), true);
