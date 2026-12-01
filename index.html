@@ -780,7 +780,7 @@
                                     <circle cx="8.8" cy="8.8" r="5.8" stroke="currentColor" stroke-width="1.5"/>
                                     <path d="m13.2 13.2 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
                                 </svg>
-                                <input id="admin-search" type="search" placeholder="Pesquisar animador..." aria-label="Pesquisar animador">
+                                <input id="admin-search" type="search" placeholder="Pesquisar perfil, evento ou data..." aria-label="Pesquisar perfil, evento ou data">
                             </label>
                             <div class="status-filters" role="group" aria-label="Filtrar eventos por pagamento">
                                 <button class="status-filter" type="button" data-admin-filter="paid" aria-pressed="false">Pagos <span id="admin-paid-count">0</span></button>
@@ -1203,7 +1203,7 @@
             const endDate = new Date(Date.UTC(year, month, 1)).toISOString().slice(0, 10);
             const { data, error } = await supabase
                 .from("events")
-                .select("id,animator_id,event_name,feedback,event_date,amount,status,animator:profiles!events_animator_id_fkey(id,first_name,last_name,photo_path,job_title)")
+                .select("id,animator_id,event_name,feedback,event_date,amount,status,animator:profiles!events_animator_id_fkey(id,first_name,last_name,username,photo_path,job_title)")
                 .gte("event_date", currentPeriod + "-01")
                 .lt("event_date", endDate)
                 .order("event_date", { ascending: true })
@@ -1230,7 +1230,10 @@
             const query = normalizeSearch(adminSearch.value.trim());
             const visibleEvents = adminEvents.filter((item) => {
                 const name = item.animator ? fullName(item.animator) : "";
-                const matchesSearch = normalizeSearch(name + " " + item.event_name + " " + item.event_date).includes(query);
+                const username = item.animator ? item.animator.username || "" : "";
+                const matchesSearch = normalizeSearch(
+                    name + " " + username + " " + item.event_name + " " + item.event_date + " " + formatDate(item.event_date)
+                ).includes(query);
                 const matchesFilter = adminFilter === "all"
                     || (adminFilter === "paid" ? item.status === "paid" : item.status === "pending");
                 return matchesSearch && matchesFilter;
