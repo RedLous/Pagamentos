@@ -34,6 +34,8 @@ App estática mobile-first para GitHub Pages, com autenticação, dados e notifi
 
 7. Volta ao site e inicia sessão com o teu email ou nome de utilizador e a palavra-passe escolhida. O painel de administrador abre automaticamente. As novas contas recebem sempre a função de animador, até serem promovidas manualmente.
 
+O painel de administrador apresenta os eventos de todos os animadores no mês selecionado, do mais antigo para o mais recente, e mostra o total pendente. O administrador pode alternar cada evento entre pago e por pagar; ao marcar como pago, o animador recebe uma notificação.
+
 O URL de recuperação de palavra-passe é calculado a partir do endereço atual, pelo que funciona também em repositórios GitHub Pages alojados num subcaminho. A recuperação exige o email da conta.
 
 Ao abrir `index.html` diretamente como ficheiro (`file://`), os links de confirmação e recuperação regressam ao URL publicado `https://redlous.github.io/Pagamentos/`, pois um ficheiro local não tem uma origem web válida para o Supabase.

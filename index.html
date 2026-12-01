@@ -483,6 +483,8 @@
         .status-filter[data-filter="unpaid"][aria-pressed="true"] { border-color: var(--red); background: var(--red); }
         .mark-paid-button { min-height: 34px; padding: 0 12px; border: 1px solid var(--blue); border-radius: 999px; background: #eaf9fc; color: #2b737a; font-size: 10px; font-weight: 800; white-space: nowrap; }
         .mark-paid-button:hover { background: var(--blue); color: #fff; }
+        .mark-unpaid-button { min-height: 34px; padding: 0 12px; border: 1px solid #f1c8b9; border-radius: 999px; background: #fff3ef; color: var(--red); font-size: 10px; font-weight: 800; white-space: nowrap; }
+        .mark-unpaid-button:hover { border-color: var(--red); background: var(--red); color: #fff; }
         .edit-event-button { min-height: 34px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); font-size: 10px; font-weight: 800; }
         .edit-event-button:hover { border-color: var(--blue); color: #2b737a; }
         button:disabled { cursor: wait; opacity: .65; }
@@ -1257,17 +1259,18 @@
                 status.textContent = item.status === "paid" ? "Pago" : "Por pagar";
                 statusCell.append(status);
 
-                if (item.status === "pending") {
-                    const button = document.createElement("button");
-                    button.className = "mark-paid-button";
-                    button.type = "button";
-                    button.textContent = "Marcar como pago";
-                    button.setAttribute("aria-label", "Marcar o evento de " + animator + " de " + formatDate(item.event_date) + " como pago");
-                    button.addEventListener("click", () => markEventPaid(item, button));
-                    actionCell.append(button);
-                } else {
-                    actionCell.textContent = "—";
-                }
+                const nextStatus = item.status === "paid" ? "pending" : "paid";
+                const button = document.createElement("button");
+                button.className = nextStatus === "paid" ? "mark-paid-button" : "mark-unpaid-button";
+                button.type = "button";
+                button.textContent = nextStatus === "paid" ? "Marcar como pago" : "Marcar como por pagar";
+                button.setAttribute(
+                    "aria-label",
+                    "Marcar o evento de " + animator + " de " + formatDate(item.event_date)
+                        + (nextStatus === "paid" ? " como pago" : " como por pagar")
+                );
+                button.addEventListener("click", () => updateEventPaymentStatus(item, nextStatus, button));
+                actionCell.append(button);
 
                 row.append(animatorCell, eventCell, feedbackCell, dateCell, amountCell, statusCell, actionCell);
                 adminEventList.append(row);
@@ -1280,14 +1283,14 @@
             }
         }
 
-        async function markEventPaid(item, button) {
+        async function updateEventPaymentStatus(item, nextStatus, button) {
             button.disabled = true;
             try {
                 const { data, error } = await supabase
                     .from("events")
-                    .update({ status: "paid" })
+                    .update({ status: nextStatus })
                     .eq("id", item.id)
-                    .eq("status", "pending")
+                    .eq("status", item.status)
                     .select("id")
                     .maybeSingle();
                 if (error) throw error;
@@ -1297,7 +1300,12 @@
                     return;
                 }
                 await loadAdminEvents();
-                showWorkspaceMessage("Pagamento confirmado. O animador receberá uma notificação.", false);
+                showWorkspaceMessage(
+                    nextStatus === "paid"
+                        ? "Pagamento confirmado. O animador receberá uma notificação."
+                        : "O registo voltou ao estado por pagar.",
+                    false
+                );
             } catch (error) {
                 button.disabled = false;
                 showWorkspaceMessage(errorMessage(error), true);
