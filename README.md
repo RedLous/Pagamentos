@@ -12,7 +12,7 @@ App estática mobile-first para GitHub Pages, com autenticação, dados e notifi
 
 1. Executa `supabase/schema.sql` no **SQL Editor**. Se o schema já estiver instalado, executa pela ordem `supabase/migrations/20261201120000_username_login.sql` e `supabase/migrations/20261201130000_event_details_and_edit.sql`; estas migrações preservam os perfis e eventos existentes.
 2. O URL do projeto e a chave pública `publishable` já estão configurados em `index.html`. Essa chave é pública e pode ficar no frontend; nunca coloques uma chave `service_role` no site.
-3. Em **Authentication → URL Configuration**, configura `https://redlous.github.io/PagamentosMDC/` como **Site URL** e adiciona aos **Redirect URLs** tanto esse endereço como `https://redlous.github.io/PagamentosMDC/?email-confirmed=1`. O segundo é o destino do link de confirmação. Se usares outro URL, ajusta ambos.
+3. Em **Authentication → URL Configuration**, configura `https://redlous.github.io/Pagamentos/` como **Site URL** e adiciona aos **Redirect URLs** tanto esse endereço como `https://redlous.github.io/Pagamentos/?email-confirmed=1`. O segundo é o destino do link de confirmação. Se usares outro URL, ajusta ambos.
 4. Publica a Edge Function de login por nome. Instala a [Supabase CLI](https://supabase.com/docs/guides/cli), abre PowerShell nesta pasta e executa:
 
    ```powershell
@@ -36,4 +36,4 @@ App estática mobile-first para GitHub Pages, com autenticação, dados e notifi
 
 O URL de recuperação de palavra-passe é calculado a partir do endereço atual, pelo que funciona também em repositórios GitHub Pages alojados num subcaminho. A recuperação exige o email da conta.
 
-Ao abrir `index.html` diretamente como ficheiro (`file://`), os links de confirmação e recuperação regressam ao URL publicado `https://redlous.github.io/PagamentosMDC/`, pois um ficheiro local não tem uma origem web válida para o Supabase.
+Ao abrir `index.html` diretamente como ficheiro (`file://`), os links de confirmação e recuperação regressam ao URL publicado `https://redlous.github.io/Pagamentos/`, pois um ficheiro local não tem uma origem web válida para o Supabase.
