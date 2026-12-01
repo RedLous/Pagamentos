@@ -34,7 +34,7 @@ App estática mobile-first para GitHub Pages, com autenticação, dados e notifi
 
 7. Volta ao site e inicia sessão com o teu email ou nome de utilizador e a palavra-passe escolhida. O painel de administrador abre automaticamente. As novas contas recebem sempre a função de animador, até serem promovidas manualmente.
 
-O painel de administrador apresenta os eventos de todos os animadores no mês selecionado, do mais antigo para o mais recente, e mostra o total pendente. A pesquisa aceita nome ou utilizador do perfil, nome do evento e data. O administrador pode alternar cada evento entre pago e por pagar; ao marcar como pago, o animador recebe uma notificação.
+O painel de administrador começa por apresentar todos os eventos por pagar, do mais antigo para o mais recente. O calendário é opcional: quando se escolhe um mês, a lista e os totais do painel ficam limitados a esse mês; **Limpar** remove apenas o mês selecionado e mantém os restantes filtros. Ao abrir o perfil de um animador, o total pendente inclui todos os seus eventos por pagar, independentemente do mês selecionado. A pesquisa aceita nome ou utilizador do perfil, nome do evento e data. O administrador pode alternar cada evento entre pago e por pagar; ao marcar como pago, o animador recebe uma notificação.
 
 O URL de recuperação de palavra-passe é calculado a partir do endereço atual, pelo que funciona também em repositórios GitHub Pages alojados num subcaminho. A recuperação exige o email da conta.
 

@@ -30,7 +30,6 @@
         [hidden] { display: none !important; }
 
         body {
-            min-width: 320px;
             min-height: 100vh;
             margin: 0;
             background: var(--canvas);
@@ -454,10 +453,12 @@
         .dashboard-title-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; }
         .dashboard h1 { margin: 0; color: var(--red); font-size: clamp(30px, 4vw, 42px); font-weight: 700; letter-spacing: -1.7px; line-height: 1.15; }
         .dashboard-description { margin: 9px 0 0; color: var(--muted); font-size: 13px; }
-        .period-picker { display: grid; min-width: 190px; gap: 6px; color: var(--muted); font-size: 10px; font-weight: 800; }
-        .period-picker input { width: 100%; min-height: 43px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; outline: 0; background: var(--paper); color: var(--ink); font-size: 12px; font-weight: 700; }
+        .period-picker { display: grid; min-width: 250px; gap: 6px; color: var(--muted); font-size: 10px; font-weight: 800; }
+        .period-picker-controls { display: flex; align-items: center; gap: 8px; }
+        .period-picker input { width: 100%; min-width: 0; min-height: 43px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; outline: 0; background: var(--paper); color: var(--ink); font-size: 12px; font-weight: 700; }
         .period-picker input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(100,182,191,.16); }
-        .period-label { color: #398f98; font-size: 11px; font-weight: 800; text-align: right; text-transform: capitalize; }
+        .clear-period-button { min-height: 43px; padding: 0 13px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); font-size: 10px; font-weight: 800; white-space: nowrap; }
+        .clear-period-button:hover { border-color: var(--blue); color: #2b737a; }
 
         .summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 29px 0; }
         .summary-card { padding: 19px 20px; border: 1px solid var(--line); border-radius: 20px; background: var(--paper); box-shadow: 0 8px 24px rgba(100,182,191,.07); }
@@ -502,6 +503,9 @@
         .employee-table tbody tr:nth-child(4n + 3) .employee-avatar { background: #fff8e9; color: #9a6a13; }
         .employee-table tbody tr:nth-child(4n) .employee-avatar { background: #f0edfc; color: #6554a3; }
         .employee-name { display: block; font-weight: 800; }
+        .employee-name-link { padding: 0; border: 0; background: transparent; color: inherit; font: inherit; font-weight: 800; text-align: left; text-decoration: underline; text-decoration-color: rgba(57,143,152,.4); text-underline-offset: 3px; cursor: pointer; }
+        .employee-name-link:hover { color: #398f98; text-decoration-color: currentColor; }
+        .employee-name-link:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 3px; }
         .employee-role { display: block; margin-top: 3px; color: var(--muted); font-size: 10px; }
         .payment-status { display: inline-flex; align-items: center; gap: 6px; padding: 5px 8px; border-radius: 999px; background: #e8f6f7; color: #2b8a92; font-size: 10px; font-weight: 700; }
         .payment-status::before { width: 6px; height: 6px; border-radius: 50%; background: currentColor; content: ""; }
@@ -531,6 +535,17 @@
         .profile-form-actions { display: flex; justify-content: flex-end; gap: 9px; padding-top: 4px; }
         .profile-form-actions button { min-height: 42px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); font-size: 11px; font-weight: 800; }
         .profile-form-actions .save-profile { border-color: var(--blue); background: var(--blue); color: #fff; }
+        .animator-summary-profile { display: flex; align-items: center; gap: 14px; padding: 14px; border: 1px solid var(--line); border-radius: 18px; background: #fffaf7; }
+        .animator-summary-profile strong { display: block; font-size: 14px; }
+        .animator-summary-profile small { display: block; margin-top: 4px; color: var(--muted); font-size: 11px; }
+        .animator-summary-profile > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+        .animator-summary-total { margin: 0; }
+        .animator-summary-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+        .animator-summary-list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 12px; border: 1px solid var(--line); border-radius: 13px; background: #fff; }
+        .animator-summary-event { display: grid; min-width: 0; gap: 4px; overflow-wrap: anywhere; }
+        .animator-summary-event small { color: var(--muted); font-size: 10px; }
+        .animator-summary-list li > strong { color: var(--red); font-size: 12px; white-space: nowrap; }
+        .animator-summary-empty { margin: 0; color: var(--muted); font-size: 12px; }
         .animator-dashboard { min-height: 100vh; background: linear-gradient(135deg, #f3fbfc, #fffaf7); }
         .animator-welcome { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 26px; }
         .animator-profile-card { display: flex; align-items: center; gap: 12px; padding: 10px 16px 10px 10px; border: 1px solid var(--line); border-radius: 22px; background: var(--paper); box-shadow: 0 8px 24px rgba(100,182,191,.08); }
@@ -574,8 +589,7 @@
             .auth-heading { font-size: 29px; }
             .dashboard-main { width: min(100% - 32px, 1120px); padding-top: 34px; }
             .dashboard-title-row { align-items: stretch; flex-direction: column; }
-            .period-picker { width: 100%; }
-            .period-label { text-align: left; }
+            .period-picker { width: 100%; min-width: 0; }
             .summary-grid { grid-template-columns: 1fr; gap: 9px; margin: 22px 0; }
             .summary-card { padding: 14px 16px; }
             .summary-card strong { margin-top: 7px; font-size: 20px; }
@@ -755,11 +769,13 @@
                         <h1 id="admin-title">Pagamentos dos animadores</h1>
                         <p class="dashboard-description">Acompanha os eventos realizados e confirma os pagamentos.</p>
                     </div>
-                    <label class="period-picker">
-                        <span>Escolher mês e ano</span>
-                        <input id="payroll-period" type="month" value="2026-11" aria-label="Escolher mês e ano">
-                        <span class="period-label" id="period-label">Novembro de 2026</span>
-                    </label>
+                    <div class="period-picker">
+                        <label for="payroll-period">Filtrar por mês (opcional)</label>
+                        <div class="period-picker-controls">
+                            <input id="payroll-period" type="month" aria-label="Filtrar eventos por mês">
+                            <button class="clear-period-button" id="clear-period-filter" type="button" aria-label="Limpar filtro de mês">Limpar</button>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="summary-grid" aria-live="polite">
@@ -772,7 +788,7 @@
                     <div class="employee-panel-header">
                         <div>
                             <h2 id="admin-events-title">Eventos realizados</h2>
-                            <p>Pesquisa e filtros aplicam-se ao período selecionado.</p>
+                            <p>Sem mês selecionado, são apresentados todos os eventos por pagar, do mais antigo ao mais recente.</p>
                         </div>
                         <div class="directory-controls">
                             <label class="search-field">
@@ -793,7 +809,7 @@
                             <thead><tr><th scope="col">Animador</th><th scope="col">Evento</th><th scope="col">Feedback</th><th scope="col">Data</th><th scope="col">Valor</th><th scope="col">Estado</th><th scope="col">Ação</th></tr></thead>
                             <tbody id="admin-event-list"></tbody>
                         </table>
-                        <p class="empty-results" id="admin-empty" hidden>Não há eventos neste período.</p>
+                        <p class="empty-results" id="admin-empty" hidden>Não há eventos por pagar.</p>
                     </div>
                 </section>
                 <p class="dashboard-message" id="dashboard-message" role="status" hidden></p>
@@ -905,6 +921,40 @@
         </form>
     </dialog>
 
+    <dialog class="profile-dialog" id="animator-summary-dialog" aria-labelledby="animator-summary-title">
+        <div class="profile-form">
+            <header class="profile-dialog-header">
+                <div>
+                    <h2 id="animator-summary-title">Perfil do animador</h2>
+                    <p id="animator-summary-scope">Resumo de todos os registos</p>
+                </div>
+                <button class="dialog-close" id="close-animator-summary" type="button" aria-label="Fechar">×</button>
+            </header>
+            <div class="animator-summary-profile">
+                <span class="profile-avatar" id="animator-summary-avatar" aria-hidden="true">PJ</span>
+                <span>
+                    <strong id="animator-summary-name">Animador</strong>
+                    <small id="animator-summary-role"></small>
+                    <small id="animator-summary-username"></small>
+                </span>
+            </div>
+            <article class="summary-card pending animator-summary-total">
+                <span>Total por pagar</span>
+                <strong id="animator-summary-total">€ 0,00</strong>
+                <small id="animator-summary-count">0 registos por pagar</small>
+            </article>
+            <section aria-labelledby="animator-summary-events-title">
+                <h3 id="animator-summary-events-title">Registos por pagar</h3>
+                <ul class="animator-summary-list" id="animator-summary-list"></ul>
+                <p class="animator-summary-empty" id="animator-summary-empty" hidden>Este animador não tem registos por pagar.</p>
+            </section>
+            <p class="profile-photo-note" id="animator-summary-photo-notice" role="status" hidden></p>
+            <div class="profile-form-actions">
+                <button id="close-animator-summary-footer" type="button">Fechar</button>
+            </div>
+        </div>
+    </dialog>
+
     <script type="module">
         import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
@@ -964,7 +1014,7 @@
 
         const adminSearch = document.querySelector("#admin-search");
         const payrollPeriod = document.querySelector("#payroll-period");
-        const periodLabel = document.querySelector("#period-label");
+        const clearPeriodFilter = document.querySelector("#clear-period-filter");
         const adminEventList = document.querySelector("#admin-event-list");
         const adminEmpty = document.querySelector("#admin-empty");
         const adminFilterButtons = document.querySelectorAll("[data-admin-filter]");
@@ -996,17 +1046,28 @@
         const profilePhoto = document.querySelector("#profile-photo");
         const profileAvatar = document.querySelector("#profile-avatar");
         const profilePhotoNotice = document.querySelector("#profile-photo-notice");
+        const animatorSummaryDialog = document.querySelector("#animator-summary-dialog");
+        const animatorSummaryAvatar = document.querySelector("#animator-summary-avatar");
+        const animatorSummaryName = document.querySelector("#animator-summary-name");
+        const animatorSummaryRole = document.querySelector("#animator-summary-role");
+        const animatorSummaryUsername = document.querySelector("#animator-summary-username");
+        const animatorSummaryTotal = document.querySelector("#animator-summary-total");
+        const animatorSummaryCount = document.querySelector("#animator-summary-count");
+        const animatorSummaryList = document.querySelector("#animator-summary-list");
+        const animatorSummaryEmpty = document.querySelector("#animator-summary-empty");
+        const animatorSummaryPhotoNotice = document.querySelector("#animator-summary-photo-notice");
 
         let mode = "login";
         let currentProfile = null;
         let adminEvents = [];
         let animatorEvents = [];
-        let currentPeriod = payrollPeriod.value;
-        let adminFilter = "all";
+        let currentPeriod = "";
+        let adminFilter = "pending";
         let animatorFilter = "all";
         let profileOptions = [];
         let signupPhotoPreviewUrl = "";
         let profilePhotoPreviewUrl = "";
+        let animatorSummaryPhotoRequest = 0;
         let notificationChannel = null;
         let notifications = [];
         let notificationTimer = 0;
@@ -1083,13 +1144,6 @@
             return new Intl.DateTimeFormat("pt-PT").format(new Date(value + "T12:00:00"));
         }
 
-        function formatPeriod(value) {
-            const [year, month] = value.split("-").map(Number);
-            const label = new Intl.DateTimeFormat("pt-PT", { month: "long", year: "numeric" })
-                .format(new Date(year, month - 1, 1));
-            return label.charAt(0).toLocaleUpperCase("pt-PT") + label.slice(1);
-        }
-
         async function signedPhotoUrl(profile) {
             if (!profile.photo_path) return "";
             const { data, error } = await supabase.storage
@@ -1153,6 +1207,10 @@
             }
 
             if (profile.role === "admin") {
+                currentPeriod = "";
+                payrollPeriod.value = "";
+                adminSearch.value = "";
+                adminFilter = "pending";
                 await loadAdminEvents();
                 adminDashboard.hidden = false;
                 animatorDashboard.hidden = true;
@@ -1199,28 +1257,34 @@
         }
 
         async function loadAdminEvents() {
-            const [year, month] = currentPeriod.split("-").map(Number);
-            const endDate = new Date(Date.UTC(year, month, 1)).toISOString().slice(0, 10);
-            const { data, error } = await supabase
-                .from("events")
-                .select("id,animator_id,event_name,feedback,event_date,amount,status,animator:profiles!events_animator_id_fkey(id,first_name,last_name,username,photo_path,job_title)")
-                .gte("event_date", currentPeriod + "-01")
-                .lt("event_date", endDate)
-                .order("event_date", { ascending: true })
-                .order("created_at", { ascending: true });
-            if (error) throw error;
-            adminEvents = data;
-            document.querySelector("#period-label").textContent = formatPeriod(currentPeriod);
+            const pageSize = 1000;
+            const events = [];
+            for (let offset = 0; ; offset += pageSize) {
+                const { data, error } = await supabase
+                    .from("events")
+                    .select("id,animator_id,event_name,feedback,event_date,amount,status,animator:profiles!events_animator_id_fkey(id,first_name,last_name,username,photo_path,job_title)")
+                    .order("event_date", { ascending: true })
+                    .order("created_at", { ascending: true })
+                    .order("id", { ascending: true })
+                    .range(offset, offset + pageSize - 1);
+                if (error) throw error;
+                events.push(...data);
+                if (data.length < pageSize) break;
+            }
+            adminEvents = events;
             renderAdminEvents();
         }
 
         function renderAdminEvents() {
-            const paidEvents = adminEvents.filter((item) => item.status === "paid");
-            const pendingEvents = adminEvents.filter((item) => item.status === "pending");
+            const periodEvents = currentPeriod
+                ? adminEvents.filter((item) => item.event_date.slice(0, 7) === currentPeriod)
+                : adminEvents;
+            const paidEvents = periodEvents.filter((item) => item.status === "paid");
+            const pendingEvents = periodEvents.filter((item) => item.status === "pending");
             const paid = paidEvents.reduce((sum, item) => sum + Number(item.amount), 0);
             const pending = pendingEvents.reduce((sum, item) => sum + Number(item.amount), 0);
-            document.querySelector("#admin-total-count").textContent = adminEvents.length
-                + (adminEvents.length === 1 ? " registo" : " registos");
+            document.querySelector("#admin-total-count").textContent = periodEvents.length
+                + (periodEvents.length === 1 ? " registo" : " registos");
             document.querySelector("#admin-paid-amount").textContent = currency.format(paid);
             document.querySelector("#admin-pending-amount").textContent = currency.format(pending);
             document.querySelector("#admin-paid-count").textContent = String(paidEvents.length);
@@ -1230,7 +1294,7 @@
             });
 
             const query = normalizeSearch(adminSearch.value.trim());
-            const visibleEvents = adminEvents.filter((item) => {
+            const visibleEvents = periodEvents.filter((item) => {
                 const name = item.animator ? fullName(item.animator) : "";
                 const username = item.animator ? item.animator.username || "" : "";
                 const matchesSearch = normalizeSearch(
@@ -1247,7 +1311,21 @@
                 const row = document.createElement("tr");
                 const animatorCell = document.createElement("td");
                 const animator = item.animator ? fullName(item.animator) : "Perfil indisponível";
-                animatorCell.textContent = animator;
+                if (item.animator) {
+                    const animatorLink = document.createElement("button");
+                    animatorLink.className = "employee-name-link";
+                    animatorLink.type = "button";
+                    animatorLink.textContent = animator;
+                    animatorLink.setAttribute("aria-label", "Ver perfil de " + animator);
+                    animatorLink.addEventListener("click", () => {
+                        openAnimatorSummary(item.animator).catch((error) => {
+                            showWorkspaceMessage(errorMessage(error), true);
+                        });
+                    });
+                    animatorCell.append(animatorLink);
+                } else {
+                    animatorCell.textContent = animator;
+                }
                 const eventCell = document.createElement("td");
                 eventCell.textContent = item.event_name;
                 const feedbackCell = document.createElement("td");
@@ -1282,9 +1360,63 @@
             });
 
             if (visibleEvents.length === 0) {
-                adminEmpty.textContent = adminEvents.length === 0
-                    ? "Não há eventos neste período."
-                    : "Não foram encontrados eventos com estes filtros.";
+                if (periodEvents.length === 0) {
+                    adminEmpty.textContent = currentPeriod ? "Não há eventos neste mês." : "Não há eventos registados.";
+                } else if (query) {
+                    adminEmpty.textContent = "Não foram encontrados eventos para esta pesquisa e estes filtros.";
+                } else if (adminFilter === "pending") {
+                    adminEmpty.textContent = "Não há eventos por pagar" + (currentPeriod ? " neste mês." : ".");
+                } else if (adminFilter === "paid") {
+                    adminEmpty.textContent = "Não há eventos pagos" + (currentPeriod ? " neste mês." : ".");
+                } else {
+                    adminEmpty.textContent = "Não foram encontrados eventos com estes filtros.";
+                }
+            }
+        }
+
+        async function openAnimatorSummary(profile) {
+            const photoRequest = ++animatorSummaryPhotoRequest;
+            const pendingEvents = adminEvents.filter(
+                (item) => item.animator_id === profile.id && item.status === "pending"
+            );
+            const pendingTotal = pendingEvents.reduce((sum, item) => sum + Number(item.amount), 0);
+
+            animatorSummaryName.textContent = fullName(profile) || "Animador";
+            animatorSummaryRole.textContent = profile.job_title || "Animador";
+            animatorSummaryUsername.textContent = profile.username ? "@" + profile.username : "";
+            animatorSummaryTotal.textContent = currency.format(pendingTotal);
+            animatorSummaryCount.textContent = pendingEvents.length
+                + (pendingEvents.length === 1 ? " registo por pagar" : " registos por pagar");
+            animatorSummaryPhotoNotice.hidden = true;
+            animatorSummaryPhotoNotice.textContent = "";
+            animatorSummaryList.replaceChildren();
+            animatorSummaryEmpty.hidden = pendingEvents.length > 0;
+
+            pendingEvents.forEach((item) => {
+                const listItem = document.createElement("li");
+                const eventDetails = document.createElement("span");
+                eventDetails.className = "animator-summary-event";
+                const eventName = document.createElement("strong");
+                eventName.textContent = item.event_name;
+                const eventDate = document.createElement("small");
+                eventDate.textContent = formatDate(item.event_date);
+                const eventAmount = document.createElement("strong");
+                eventAmount.textContent = currency.format(Number(item.amount));
+                eventDetails.append(eventName, eventDate);
+                listItem.append(eventDetails, eventAmount);
+                animatorSummaryList.append(listItem);
+            });
+
+            setAvatar(animatorSummaryAvatar, profile, "");
+            animatorSummaryDialog.showModal();
+            try {
+                const photoUrl = await signedPhotoUrl(profile);
+                if (photoRequest !== animatorSummaryPhotoRequest) return;
+                setAvatar(animatorSummaryAvatar, profile, photoUrl);
+            } catch (error) {
+                if (photoRequest !== animatorSummaryPhotoRequest) return;
+                animatorSummaryPhotoNotice.textContent = "Não foi possível carregar a fotografia: " + errorMessage(error);
+                animatorSummaryPhotoNotice.hidden = false;
             }
         }
 
@@ -1304,7 +1436,8 @@
                     showWorkspaceMessage("Este evento já foi atualizado por outro administrador.", true);
                     return;
                 }
-                await loadAdminEvents();
+                item.status = nextStatus;
+                renderAdminEvents();
                 showWorkspaceMessage(
                     nextStatus === "paid"
                         ? "Pagamento confirmado. O animador receberá uma notificação."
@@ -1738,6 +1871,8 @@
 
         document.querySelector("#close-profile-dialog").addEventListener("click", () => profileDialog.close());
         document.querySelector("#cancel-profile").addEventListener("click", () => profileDialog.close());
+        document.querySelector("#close-animator-summary").addEventListener("click", () => animatorSummaryDialog.close());
+        document.querySelector("#close-animator-summary-footer").addEventListener("click", () => animatorSummaryDialog.close());
         profileDialog.addEventListener("close", clearProfilePhotoPreview);
         profileEmployee.addEventListener("change", () => {
             loadProfileFields().catch((error) => {
@@ -1925,15 +2060,14 @@
                 renderAdminEvents();
             });
         });
-        payrollPeriod.addEventListener("change", async () => {
-            if (!payrollPeriod.value) return;
+        payrollPeriod.addEventListener("change", () => {
             currentPeriod = payrollPeriod.value;
-            adminFilter = "all";
-            try {
-                await loadAdminEvents();
-            } catch (error) {
-                showWorkspaceMessage(errorMessage(error), true);
-            }
+            renderAdminEvents();
+        });
+        clearPeriodFilter.addEventListener("click", () => {
+            payrollPeriod.value = "";
+            currentPeriod = "";
+            renderAdminEvents();
         });
 
         notificationToggle.addEventListener("click", () => {
