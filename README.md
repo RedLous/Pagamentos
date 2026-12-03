@@ -36,6 +36,8 @@ App estática mobile-first para GitHub Pages, com autenticação, dados e notifi
 
 O painel de administrador começa por apresentar todos os eventos por pagar, do mais antigo para o mais recente. O calendário é opcional: quando se escolhe um mês, a lista e os totais do painel ficam limitados a esse mês; **Limpar** remove apenas o mês selecionado e mantém os restantes filtros. Ao abrir o perfil de um animador, o total pendente inclui todos os seus eventos por pagar, independentemente do mês selecionado. A pesquisa aceita nome ou utilizador do perfil, nome do evento e data. O administrador pode alternar cada evento entre pago e por pagar; ao marcar como pago, o animador recebe uma notificação.
 
+No menu da conta, o administrador pode editar o próprio perfil e os perfis dos animadores. O botão de tema no canto superior direito alterna entre modo claro e escuro e guarda a preferência neste navegador.
+
 O URL de recuperação de palavra-passe é calculado a partir do endereço atual, pelo que funciona também em repositórios GitHub Pages alojados num subcaminho. A recuperação exige o email da conta.
 
 Ao abrir `index.html` diretamente como ficheiro (`file://`), os links de confirmação e recuperação regressam ao URL publicado `https://redlous.github.io/Pagamentos/`, pois um ficheiro local não tem uma origem web válida para o Supabase.

@@ -5,6 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#64b6bf">
     <title>Pincelada Janota Lda — Gestão de pagamentos</title>
+    <script>
+        try {
+            document.documentElement.dataset.theme = localStorage.getItem("pagamentos-theme") === "dark" ? "dark" : "light";
+        } catch {
+            document.documentElement.dataset.theme = "light";
+        }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -567,11 +574,87 @@
         .event-form-actions .submit { width: auto; min-width: 160px; min-height: 42px; margin: 0; padding: 0 16px; font-size: 11px; }
         .animator-empty-cell { padding: 28px 20px; color: var(--muted); font-size: 12px; text-align: center; }
 
+        [data-theme="dark"] {
+            color-scheme: dark;
+            --ink: #e8edf7;
+            --muted: #aab5ca;
+            --blue: #55b5c0;
+            --red: #ff737b;
+            --cream: #39445a;
+            --line: #39445a;
+            --paper: #202a3d;
+            --canvas: #141c2b;
+            --shadow: 0 16px 45px rgba(0,0,0,.2);
+        }
+
+        [data-theme="dark"] body,
+        [data-theme="dark"] .dashboard,
+        [data-theme="dark"] .animator-dashboard { background: #141c2b; }
+        [data-theme="dark"] .story { background: radial-gradient(circle at 16% 12%, rgba(245,177,208,.1), transparent 25%), linear-gradient(135deg, #202a3d, #182235 68%, #242433); }
+        [data-theme="dark"] .story-copy { color: #c1cce0; }
+        [data-theme="dark"] .dashboard-header { border-color: var(--line); background: rgba(32,42,61,.96); }
+        [data-theme="dark"] .tabs,
+        [data-theme="dark"] .photo-avatar,
+        [data-theme="dark"] .admin-avatar { background: #303d53; color: #a6e2e7; }
+        [data-theme="dark"] .tab { color: var(--muted); }
+        [data-theme="dark"] .admin-option,
+        [data-theme="dark"] .profile-photo-control input,
+        [data-theme="dark"] .animator-summary-profile { background: #263248; }
+        [data-theme="dark"] .dashboard-message { border-color: rgba(85,181,192,.35); background: #203d48; color: #b7edf0; }
+        [data-theme="dark"] .dashboard-message.error,
+        [data-theme="dark"] .notice.error { border-color: rgba(255,115,123,.35); background: #452c3b; color: #ffc0c3; }
+        [data-theme="dark"] .notice { border-color: rgba(85,181,192,.3); background: #203d48; color: #b7edf0; }
+        [data-theme="dark"] .backend-setup-note { border-color: rgba(255,115,123,.35); background: #452c3b; color: #ffc0c3; }
+        [data-theme="dark"] .admin-menu button:hover,
+        [data-theme="dark"] .notifications-heading button,
+        [data-theme="dark"] .notification-item { background: #2b3a50; color: var(--ink); }
+        [data-theme="dark"] .notification-item.unread { background: #3b2b42; }
+        [data-theme="dark"] .summary-card:nth-child(1) { background: linear-gradient(140deg, #202a3d, #203b4b); }
+        [data-theme="dark"] .summary-card:nth-child(2) { background: linear-gradient(140deg, #202a3d, #3b2b42); }
+        [data-theme="dark"] .summary-card:nth-child(3) { background: linear-gradient(140deg, #202a3d, #403a2c); }
+        [data-theme="dark"] .search-field input,
+        [data-theme="dark"] .animator-summary-list li { background: #202a3d; color: var(--ink); }
+        [data-theme="dark"] .employee-table th { background: #29364b; }
+        [data-theme="dark"] .employee-table td { border-bottom-color: rgba(57,68,90,.8); }
+        [data-theme="dark"] .employee-avatar,
+        [data-theme="dark"] .employee-table tbody tr:nth-child(4n + 2) .employee-avatar,
+        [data-theme="dark"] .employee-table tbody tr:nth-child(4n + 3) .employee-avatar,
+        [data-theme="dark"] .employee-table tbody tr:nth-child(4n) .employee-avatar { background: #303d53; color: #c4d8f6; }
+        [data-theme="dark"] .payment-status { background: #203d48; color: #a6e2e7; }
+        [data-theme="dark"] .payment-status.unpaid { background: #452c3b; color: #ffc0c3; }
+        [data-theme="dark"] .mark-paid-button { background: #203d48; color: #b7edf0; }
+        [data-theme="dark"] .mark-unpaid-button { border-color: #74434d; background: #452c3b; color: #ffc0c3; }
+        [data-theme="dark"] .animator-profile-card { background: var(--paper); }
+        [data-theme="dark"] .event-form { background: linear-gradient(100deg, #1d3443, #342a3c); }
+        [data-theme="dark"] .dialog-close { background: #452c3b; color: #ffc0c3; }
+        [data-theme="dark"] .animator-summary-list li > strong { color: #ff9298; }
+        [data-theme="dark"] .theme-toggle { background: #202a3d; color: #ffe28a; border-color: #49556b; }
+
+        .theme-toggle {
+            position: fixed;
+            z-index: 20;
+            top: 14px;
+            right: 14px;
+            display: grid;
+            width: 42px;
+            height: 42px;
+            place-items: center;
+            border: 1px solid rgba(41,52,95,.15);
+            border-radius: 50%;
+            background: rgba(255,253,251,.94);
+            color: #29345f;
+            box-shadow: 0 5px 16px rgba(41,52,95,.12);
+        }
+        .theme-toggle svg { width: 20px; height: 20px; }
+        .theme-toggle .moon-icon { display: none; }
+        [data-theme="dark"] .theme-toggle .sun-icon { display: none; }
+        [data-theme="dark"] .theme-toggle .moon-icon { display: block; }
+
         @media (max-width: 900px) {
             .page { grid-template-columns: minmax(0, .9fr) minmax(380px, 1fr); }
             .story { padding-right: 36px; padding-left: 36px; }
             h1 { font-size: clamp(42px, 6vw, 60px); letter-spacing: -3px; }
-            .dashboard-header { padding-right: 24px; padding-left: 24px; }
+            .dashboard-header { padding-right: 70px; padding-left: 24px; }
             .employee-panel-header { align-items: flex-start; flex-direction: column; }
             .directory-controls { width: 100%; justify-content: flex-start; }
             .search-field { flex: 1; }
@@ -600,7 +683,7 @@
             .status-filter { flex: 1; }
             .employee-table { min-width: 760px; }
             .employee-table th, .employee-table td { padding-right: 12px; padding-left: 12px; }
-            .dashboard-header { align-items: stretch; flex-direction: column; gap: 12px; padding: 14px 16px; }
+            .dashboard-header { align-items: stretch; flex-direction: column; gap: 12px; padding: 14px 64px 14px 16px; }
             .dashboard-actions { width: 100%; justify-content: space-between; }
             .dashboard-user { gap: 7px; }
             .notifications-panel { right: 0; }
@@ -617,6 +700,15 @@
     </style>
 </head>
 <body>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Ativar modo escuro" title="Ativar modo escuro">
+        <svg class="sun-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <svg class="moon-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+        </svg>
+    </button>
     <main class="page">
         <aside class="story" aria-label="Sobre a Pincelada Janota Lda">
             <a class="brand" href="#" aria-label="Pincelada Janota Lda - início">
@@ -1039,6 +1131,10 @@
         const profileForm = document.querySelector("#profile-form");
         const profileEmployeeLabel = document.querySelector("#profile-employee").parentElement;
         const profileEmployee = document.querySelector("#profile-employee");
+        const themeToggle = document.querySelector("#theme-toggle");
+        const initialThemeIsDark = document.documentElement.dataset.theme === "dark";
+        themeToggle.setAttribute("aria-label", initialThemeIsDark ? "Ativar modo claro" : "Ativar modo escuro");
+        themeToggle.title = initialThemeIsDark ? "Ativar modo claro" : "Ativar modo escuro";
         const profileFirstName = document.querySelector("#profile-first-name");
         const profileLastName = document.querySelector("#profile-last-name");
         const profileUsername = document.querySelector("#profile-username");
@@ -1198,7 +1294,7 @@
             setAvatar(workspaceAvatar, profile, avatarUrl);
             notificationToggle.hidden = profile.role !== "animator";
             editProfilesButton.textContent = profile.role === "admin"
-                ? "Editar perfil de animador"
+                ? "Editar perfis"
                 : "Editar o meu perfil";
 
             if (notificationChannel) {
@@ -1647,7 +1743,7 @@
         async function openProfileDialog() {
             let query = supabase.from("profiles").select(profileColumns).order("first_name");
             if (currentProfile.role === "admin") {
-                query = query.eq("role", "animator");
+                query = query.or("role.eq.animator,id.eq." + currentProfile.id);
             } else {
                 query = query.eq("id", currentProfile.id);
             }
@@ -1655,19 +1751,20 @@
             if (error) throw error;
             profileOptions = data;
             if (profileOptions.length === 0) {
-                throw new Error("Ainda não existem perfis de animador para editar.");
+                throw new Error("Não existem perfis disponíveis para editar.");
             }
 
             profileEmployee.replaceChildren();
             profileOptions.forEach((profile) => {
                 const option = document.createElement("option");
                 option.value = profile.id;
-                option.textContent = fullName(profile) + " (@" + profile.username + ")";
+                option.textContent = fullName(profile) + " (@" + profile.username + ")"
+                    + (profile.id === currentProfile.id && currentProfile.role === "admin" ? " · Administrador" : "");
                 profileEmployee.append(option);
             });
             profileEmployeeLabel.hidden = currentProfile.role !== "admin";
             profileEmployee.disabled = currentProfile.role !== "admin";
-            profileEmployee.value = currentProfile.role === "admin" ? profileOptions[0].id : currentProfile.id;
+            profileEmployee.value = currentProfile.id;
             await loadProfileFields();
             profileDialog.showModal();
         }
@@ -1874,6 +1971,17 @@
         document.querySelector("#close-animator-summary").addEventListener("click", () => animatorSummaryDialog.close());
         document.querySelector("#close-animator-summary-footer").addEventListener("click", () => animatorSummaryDialog.close());
         profileDialog.addEventListener("close", clearProfilePhotoPreview);
+        themeToggle.addEventListener("click", () => {
+            const theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+            document.documentElement.dataset.theme = theme;
+            themeToggle.setAttribute("aria-label", theme === "dark" ? "Ativar modo claro" : "Ativar modo escuro");
+            themeToggle.title = theme === "dark" ? "Ativar modo claro" : "Ativar modo escuro";
+            try {
+                localStorage.setItem("pagamentos-theme", theme);
+            } catch {
+                showNotice(notice, "O tema foi alterado, mas não foi possível guardá-lo neste navegador.", true);
+            }
+        });
         profileEmployee.addEventListener("change", () => {
             loadProfileFields().catch((error) => {
                 profilePhotoNotice.textContent = errorMessage(error);
